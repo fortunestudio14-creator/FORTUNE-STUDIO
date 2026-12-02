@@ -144,3 +144,22 @@ New/updated files: `admin-inbox.html`, `admin-tests.html`, `admin-tools-common.j
 - **Modern chat window:** glass design, animated typing dots, quick-question chips, round send button, green dot on the chat bubble when an agent is online.
 - **Agent availability:** the "Talk to an agent" button is always visible. If nobody is online, the assistant says "No agent is available yet" and promises to notify the visitor. The visitor's chat checks every 10 s; the moment you switch to Online in `/admin-inbox`, the assistant says "an agent is available now, how can we help you?" (or the chat bubble pings if the chat is closed). Typing "I want an agent" (also in Spanish, French, Creole) gets the same answer without using AI.
 - Changed: `api/chat.js`, `index.html` (chat part only). No new SQL or env vars.
+
+
+## Update (Dec 2 2026): photos and videos now stored on Cloudflare R2 (no download fees)
+Why: Supabase Storage on the Free plan allows only 5 GB of cached egress per month, and the site used 11.47 GB, so Supabase restricted the project (HTTP 402). R2 has zero egress fees and 10 GB of free storage.
+New/changed files: `api/_r2.js`, `api/r2-sign.js`, `admin.html`, `vercel.json`. Supabase is still used for the database and the admin login.
+
+1. Cloudflare dashboard > R2 > Create bucket, name `fortune-media`.
+2. Bucket > Settings > **Public access**: connect a custom domain (best, e.g. `media.fortunestudiollc.com`; it also gets Cloudflare's CDN cache) or enable the `r2.dev` URL. Copy the public URL.
+3. Bucket > Settings > **CORS policy**, paste:
+```
+[{"AllowedOrigins":["https://fortunestudiollc.com","https://www.fortunestudiollc.com"],"AllowedMethods":["PUT","GET","HEAD"],"AllowedHeaders":["*"],"MaxAgeSeconds":3600}]
+```
+4. R2 > Manage API tokens > Create API token > permission **Object Read & Write**, only for `fortune-media`. Copy the Access Key ID and Secret Access Key (shown once). Your Account ID is on the R2 overview page.
+5. Vercel > Settings > Environment Variables, add (server only):
+   - `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
+   - `R2_BUCKET` = `fortune-media`
+   - `R2_PUBLIC_URL` = the public URL from step 2, with no trailing slash
+6. Redeploy on Vercel.
+7. Old uploads: files already in the Supabase `site-media` bucket are not moved automatically. In /admin use **Upload and replace** once for each photo/video you changed before, then **Save and publish**. Until then the site shows the original files from the project.

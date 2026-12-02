@@ -200,9 +200,13 @@ function pick(t){
     box.append(el('button',{className:hid?'s':'d',textContent:hid?'Show this block again':'Hide this whole block',onclick:()=>{if(C.h[k])delete C.h[k];else C.h[k]=true;refresh();pick(t)}}))}
 }
 async function upload(f){
-  const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=Date.now()+'-'+safe;
-  const {error}=await sb.storage.from('site-media').upload(path,f,{upsert:false,contentType:f.type});if(error)throw error;
-  return sb.storage.from('site-media').getPublicUrl(path).data.publicUrl;
+  /* Photos/videos go to Cloudflare R2 (no download fees). The server only signs a short-lived upload link. */
+  const sess=(await sb.auth.getSession()).data.session;if(!sess)throw Error('Please sign in again.');
+  const r=await fetch('/api/r2-sign',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+sess.access_token},body:JSON.stringify({name:f.name,type:f.type,size:f.size})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Could not start the upload.');
+  const u=await fetch(j.uploadUrl,{method:'PUT',headers:{'Content-Type':f.type,'Cache-Control':'public, max-age=31536000, immutable'},body:f});
+  if(!u.ok)throw Error('Upload to Cloudflare R2 failed ('+u.status+'). Check the bucket CORS settings in SETUP.md.');
+  return j.publicUrl;
 }
 function replaceRow(m,label){
   const w=el('div'),f=el('input',{type:'file',accept:m.tagName==='VIDEO'?'video/*':'image/*'});
