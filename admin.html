@@ -202,7 +202,7 @@ function pick(t){
 async function upload(f){
   /* Photos/videos go to Cloudflare R2 (no download fees). The server only signs a short-lived upload link. */
   const sess=(await sb.auth.getSession()).data.session;if(!sess)throw Error('Please sign in again.');
-  const r=await fetch('/api/r2-sign',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+sess.access_token},body:JSON.stringify({name:f.name,type:f.type,size:f.size})});
+  const r=await fetch('/api/manage',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+sess.access_token},body:JSON.stringify({action:'r2sign',name:f.name,type:f.type,size:f.size})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Could not start the upload.');
   const u=await fetch(j.uploadUrl,{method:'PUT',headers:{'Content-Type':f.type,'Cache-Control':'public, max-age=31536000, immutable'},body:f});
   if(!u.ok)throw Error('Upload to Cloudflare R2 failed ('+u.status+'). Check the bucket CORS settings in SETUP.md.');

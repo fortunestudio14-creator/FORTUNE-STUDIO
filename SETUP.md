@@ -148,7 +148,7 @@ New/updated files: `admin-inbox.html`, `admin-tests.html`, `admin-tools-common.j
 
 ## Update (Dec 2 2026): photos and videos now stored on Cloudflare R2 (no download fees)
 Why: Supabase Storage on the Free plan allows only 5 GB of cached egress per month, and the site used 11.47 GB, so Supabase restricted the project (HTTP 402). R2 has zero egress fees and 10 GB of free storage.
-New/changed files: `api/_r2.js`, `api/r2-sign.js`, `admin.html`, `vercel.json`. Supabase is still used for the database and the admin login.
+New/changed files: `api/_r2.js`, `api/manage.js` (new action r2sign, so the project stays at 12 serverless functions, the Vercel Hobby limit), `admin.html`, `vercel.json`. Supabase is still used for the database and the admin login.
 
 1. Cloudflare dashboard > R2 > Create bucket, name `fortune-media`.
 2. Bucket > Settings > **Public access**: connect a custom domain (best, e.g. `media.fortunestudiollc.com`; it also gets Cloudflare's CDN cache) or enable the `r2.dev` URL. Copy the public URL.
