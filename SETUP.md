@@ -163,3 +163,11 @@ New/changed files: `api/_r2.js`, `api/r2-sign.js`, `admin.html`, `vercel.json`. 
    - `R2_PUBLIC_URL` = the public URL from step 2, with no trailing slash
 6. Redeploy on Vercel.
 7. Old uploads: files already in the Supabase `site-media` bucket are not moved automatically. In /admin use **Upload and replace** once for each photo/video you changed before, then **Save and publish**. Until then the site shows the original files from the project.
+
+
+## Temporary PayPal pause (until Dec 17 2026, 7 PM Scranton time)
+New file `paypal-pause.js`, loaded at the end of `index.html`. It hides PayPal and shows a short note while Supabase is restricted; after the date it does nothing and PayPal returns by itself. To end it early, delete the `paypal-pause.js` line at the end of `index.html`.
+
+
+## Temporary chat pause (until Dec 17 2026, 7 PM Scranton time)
+New file `chat-pause.js` (loaded at the end of `index.html`) and a small filter in `api/chat.js`. While Supabase is restricted: a failed message to the team shows a friendly note with the phone and email instead of a technical error, and the chat does not offer PayPal. After the date both do nothing and everything is normal again. The same date is in `paypal-pause.js`, `chat-pause.js` and `api/chat.js`.
