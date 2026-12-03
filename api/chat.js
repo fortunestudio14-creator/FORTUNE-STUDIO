@@ -386,6 +386,25 @@ Rules:
 - Stay on Fortune Studio topics; politely steer back otherwise.
 - If the visitor reports a website or payment problem, a complaint, a refund or booking change, a very custom request, or wants a person: be kind, give any helpful fact, and ALWAYS put the exact marker [[agent]] at the very end of your reply (the marker is hidden from the visitor).`;
 
+// ---- Temporary PayPal pause: until this moment the chat does not offer PayPal. After it, nothing changes (PayPal is offered again by itself).
+const PAYPAL_PAUSE_UNTIL = Date.UTC(2026, 11, 18, 0, 0, 0); // Dec 17 2026, 7:00 PM in Scranton. Keep the same value in /paypal-pause.js
+const PP_NOTE = {
+  en: "PayPal is temporarily unavailable until December 17. You can pay by card, Apple Pay or Google Pay, or call " + PHONE + " and we will help you.",
+  es: "PayPal no está disponible temporalmente hasta el 17 de diciembre. Puedes pagar con tarjeta, Apple Pay o Google Pay, o llamar al " + PHONE + " y te ayudamos.",
+  fr: "PayPal est temporairement indisponible jusqu’au 17 décembre. Vous pouvez payer par carte, Apple Pay ou Google Pay, ou appeler le " + PHONE + " et nous vous aiderons.",
+  ht: "PayPal pa disponib pou kounye a jiska 17 desanm. Ou ka peye ak kat, Apple Pay oswa Google Pay, oswa rele " + PHONE + " epi n ap ede w."
+};
+function noPayPal(text, asked, l) {
+  if (Date.now() >= PAYPAL_PAUSE_UNTIL) return text;
+  let s = String(text || "")
+    .replace(", and PayPal is available too", "")
+    .replace(", y también hay PayPal", "")
+    .replace(", et PayPal est aussi disponible", "")
+    .replace(", e PayPal disponib tou", "");
+  if (/paypal/i.test(String(asked || ""))) s += "\n\n" + (PP_NOTE[l] || PP_NOTE.en);
+  return s;
+}
+
 const clean = (v, n) => String(v == null ? "" : v).replace(/\u0000/g, "").trim().slice(0, n);
 
 async function agentStatus() {
@@ -430,12 +449,12 @@ module.exports = async function chat(req, res) {
   const apiKey = process.env.OPENAI_API_KEY || "";
   const simple = ready && last.length <= 120 && ready.count <= 2;
   if (ready && (simple || !apiKey)) {
-    return res.status(200).json({ reply: ready.reply, agent_online: agentOnline, offer_agent: ready.agent, source: "ready", intent: ready.ids[0] });
+    return res.status(200).json({ reply: noPayPal(ready.reply, last, l), agent_online: agentOnline, offer_agent: ready.agent, source: "ready", intent: ready.ids[0] });
   }
 
   // 2) ChatGPT for everything else.
   if (apiKey) {
-    const system = STYLE + "\n\nFACTS:\n" + knowledge(F, st) + "\n\nThe website language setting is \"" + (body.lang || "en") + "\" (only a hint; follow the visitor's own language).";
+    const system = STYLE + "\n\nFACTS:\n" + (Date.now() < PAYPAL_PAUSE_UNTIL ? knowledge(F, st).replace("card, Apple Pay, Google Pay, and PayPal", "card, Apple Pay and Google Pay (PayPal is temporarily unavailable until December 17; never offer it)") : knowledge(F, st)) + "\n\nThe website language setting is \"" + (body.lang || "en") + "\" (only a hint; follow the visitor's own language).";
     const models = [process.env.OPENAI_MODEL, process.env.OPENAI_BACKUP_MODEL, "gpt-4o-mini"]
       .map((m) => String(m || "").trim()).filter((m, i, all) => m && all.indexOf(m) === i);
     let lastStatus = 0, lastCode = "";
@@ -463,7 +482,7 @@ module.exports = async function chat(req, res) {
         if (reply) {
           const wantsAgent = /\[\[\s*agent\s*\]\]/i.test(reply);
           reply = reply.replace(/\[\[\s*agent\s*\]\]/gi, "").replace(/\*\*/g, "").trim();
-          return res.status(200).json({ reply, agent_online: agentOnline, offer_agent: wantsAgent || !!(ready && ready.agent), source: "ai" });
+          return res.status(200).json({ reply: noPayPal(reply, last, l), agent_online: agentOnline, offer_agent: wantsAgent || !!(ready && ready.agent), source: "ai" });
         }
         console.error("AI chat empty reply from", model);
       } catch (error) {
@@ -471,7 +490,7 @@ module.exports = async function chat(req, res) {
       }
     }
     console.error("AI chat fallback used. OpenAI code:", lastCode || String(lastStatus || "network"));
-    if (ready) return res.status(200).json({ reply: ready.reply, agent_online: agentOnline, offer_agent: ready.agent, source: "ready", fallback: true });
+    if (ready) return res.status(200).json({ reply: noPayPal(ready.reply, last, l), agent_online: agentOnline, offer_agent: ready.agent, source: "ready", fallback: true });
   }
 
   // 3) Nothing matched and ChatGPT is not available: be honest and hand over to the team.
