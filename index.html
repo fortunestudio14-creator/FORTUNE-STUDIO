@@ -939,7 +939,7 @@ function loadScript(src){return new Promise(function(ok,no){var x=document.creat
 function paypalJs(id){
 if(window.paypal&&window.paypal.Buttons)return Promise.resolve();
 if(ppLoading)return ppLoading;
-ppLoading=loadScript("https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(id)+"&currency=USD&intent=capture&components=buttons,card-fields,applepay,googlepay&disable-funding=card,credit,paylater,venmo").catch(function(e){ppLoading=null;throw e});
+ppLoading=loadScript("https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(id)+"&currency=USD&intent=capture&components=buttons,card-fields,applepay,googlepay&disable-funding=credit,paylater,venmo").catch(function(e){ppLoading=null;throw e});
 return ppLoading;
 }
 function payErr(status,j){
