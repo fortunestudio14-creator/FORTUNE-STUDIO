@@ -128,7 +128,7 @@ async function quote(b, coupon) {
 // The owner can re-open a booking's date (or only some start hours) in /admin; that list comes from site_settings.content.av.
 async function availability() {
   const { av } = await load();
-  const today = new Date().toISOString().slice(0, 10), blocked = new Set(), part = {}, list = [];
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date()), blocked = new Set(), part = {}, list = [];
   let n = 0;
   for await (const x of stripe().checkout.sessions.list({ limit: 100 })) {
     const m = x.metadata || {};

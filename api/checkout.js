@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
   let stage = "start";
   try {
     const b = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
-    const d = cut(b.date, 10), today = new Date().toISOString().slice(0, 10);
+    const d = cut(b.date, 10), today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date()); // Scranton date, not UTC (UTC is already "tomorrow" after 8 PM)
     const day = new Date(d + "T12:00:00Z");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < today || day.getUTCDay() === 1) throw new Error("bad date");
     if (!cut(b.name).trim() || !/^\S+@\S+\.\S+$/.test(cut(b.email)) || cut(b.phone).replace(/\D/g, "").length !== 10) throw new Error("bad contact");
