@@ -32,8 +32,15 @@ module.exports=async(req,res)=>{
   };
   // inline = the PayPal button on our own page (popup over the site, nobody leaves). No redirect links needed.
   const inline=b.inline===true;
+  // Pre-fill PayPal's card form with what the customer already typed on our site, so they only add the card itself.
+  const nm=booking.name.trim().split(/\s+/),ph=booking.phone.replace(/\D/g,"").slice(-10);
+  const payer={email_address:booking.email,name:{given_name:cut(nm[0],140),surname:cut(nm.slice(1).join(" ")||nm[0],140)}};
+  if(ph.length===10)payer.phone={phone_type:"MOBILE",phone_number:{national_number:ph}};
+  const am=booking.address.match(/^\s*(.+?),\s*([^,]+?),\s*([A-Za-z]{2})\s*,?\s*(\d{5})(?:-\d{4})?\s*(?:,\s*(?:USA?|United States))?\s*$/i);
+  if(am)payer.address={address_line_1:cut(am[1],300),admin_area_2:cut(am[2],120),admin_area_1:am[3].toUpperCase(),postal_code:am[4],country_code:"US"};
   const order=await paypal("/v2/checkout/orders",{method:"POST",body:JSON.stringify({
    intent:"CAPTURE",
+   ...(inline?{payer}:{}),
    purchase_units:[{description:"Fortune Studio · "+q.label+" · "+label,custom_id:"fortune",amount:{currency_code:"USD",value:booking.amount}}],
    ...(inline?{}:{payment_source:{paypal:{experience_context:{brand_name:"Fortune Studio LLC",user_action:"PAY_NOW",return_url:origin+"/?paypal=success",cancel_url:origin+"/?paypal=cancel"}}}})
   })});
