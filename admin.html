@@ -276,12 +276,14 @@ function pick(t){
     box.append(el('button',{className:hid?'s':'d',textContent:hid?'Show this block again':'Hide this whole block',onclick:()=>{if(C.h[k])delete C.h[k];else C.h[k]=true;refresh();pick(t)}}))}
 }
 async function upload(f){
-  /* Photos/videos go to Cloudflare R2 (no download fees). The server only signs a short-lived upload link. */
+  /* Photos/videos go to Cloudflare R2 (no download fees) through the "fortune-upload" Worker.
+     The Worker checks that you are the signed-in owner, then saves the file in the fortune-media bucket. */
   const sess=(await sb.auth.getSession()).data.session;if(!sess)throw Error('Please sign in again.');
-  const r=await fetch('/api/manage',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+sess.access_token},body:JSON.stringify({action:'r2sign',name:f.name,type:f.type,size:f.size})});
-  const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Could not start the upload.');
-  const u=await fetch(j.uploadUrl,{method:'PUT',headers:{'Content-Type':f.type,'Cache-Control':'public, max-age=31536000, immutable'},body:f});
-  if(!u.ok)throw Error('Upload to Cloudflare R2 failed ('+u.status+'). Check the bucket CORS settings in SETUP.md.');
+  if(!/^(image|video)\//.test(f.type||''))throw Error('Only photos and videos can be uploaded.');
+  if(f.size>100*1024*1024)throw Error('File is too large (limit 100 MB). Make the video shorter or smaller first.');
+  let u;try{u=await fetch('https://fortune-upload.fortunestudio14.workers.dev/?name='+encodeURIComponent(f.name||'file'),{method:'PUT',headers:{'Content-Type':f.type,Authorization:'Bearer '+sess.access_token},body:f})}
+  catch(e){throw Error('Upload failed. Check your internet connection and try again.')}
+  const j=await u.json().catch(()=>({}));if(!u.ok||!j.publicUrl)throw Error(j.error||('Upload failed ('+u.status+').'));
   return j.publicUrl;
 }
 function replaceRow(m,label){
