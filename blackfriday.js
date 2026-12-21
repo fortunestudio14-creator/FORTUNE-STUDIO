@@ -230,13 +230,6 @@
     build(); check();
     setInterval(check, 1000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
-    // exact server clock, so a wrong clock on someone's phone cannot start or end the sale early
-    try {
-      var t0 = Date.now();
-      fetch('/api/sale', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-        if (j && j.now) { skew = j.now - (Date.now() + t0) / 2; check(); }
-      }).catch(function () {});
-    } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

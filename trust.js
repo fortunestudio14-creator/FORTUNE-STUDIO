@@ -9,7 +9,7 @@
       ck: "We use cookies and similar tools to understand how the site is used and to improve it.", ok: "Accept", no: "Decline",
       q: [
         ["How do I book?", ["Use the booking form on this page: choose your service and date, then pay securely online. A date is only reserved after your payment is confirmed."]],
-        ["Which payment methods do you accept?", ["Credit and debit cards, Apple Pay and Google Pay, paid securely online through Stripe. A deposit can hold your date, and the remaining balance is shown at checkout."]],
+        ["Which payment methods do you accept?", ["Credit and debit cards, Apple Pay and Google Pay, paid securely online through PayPal. A deposit can hold your date, and the remaining balance is shown at checkout."]],
         ["Do you deliver rentals?", ["Yes. Delivery and pickup are available in Scranton and nearby areas for an additional fee. Call or message us with your address and we will confirm."]],
         ["Where do you work?", ["We are based in Scranton, Pennsylvania and serve nearby areas. If your event is somewhere else, contact us and we will tell you if we can help."]],
         ["How long are portrait sessions?", ["Portrait sessions run from 30 to 120 minutes. Current prices are shown in the booking form."]],
@@ -24,7 +24,7 @@
       ck: "Usamos cookies y herramientas similares para entender cómo se usa el sitio y mejorarlo.", ok: "Aceptar", no: "Rechazar",
       q: [
         ["¿Cómo reservo?", ["Usa el formulario de reservas de esta página: elige tu servicio y fecha, y paga de forma segura en línea. La fecha solo se reserva cuando se confirma tu pago."]],
-        ["¿Qué métodos de pago aceptan?", ["Tarjetas de crédito y débito, Apple Pay y Google Pay, con pago seguro en línea a través de Stripe. Un depósito puede apartar tu fecha y el saldo restante se muestra al pagar."]],
+        ["¿Qué métodos de pago aceptan?", ["Tarjetas de crédito y débito, Apple Pay y Google Pay, con pago seguro en línea a través de PayPal. Un depósito puede apartar tu fecha y el saldo restante se muestra al pagar."]],
         ["¿Entregan los alquileres?", ["Sí. La entrega y recogida están disponibles en Scranton y zonas cercanas por un costo adicional. Llámanos o escríbenos con tu dirección y te confirmamos."]],
         ["¿Dónde trabajan?", ["Estamos en Scranton, Pensilvania y atendemos zonas cercanas. Si tu evento es en otro lugar, contáctanos y te diremos si podemos ayudarte."]],
         ["¿Cuánto duran las sesiones de retrato?", ["Las sesiones de retrato duran de 30 a 120 minutos. Los precios actuales aparecen en el formulario de reservas."]],
@@ -39,7 +39,7 @@
       ck: "Nous utilisons des cookies et des outils similaires pour comprendre l’usage du site et l’améliorer.", ok: "Accepter", no: "Refuser",
       q: [
         ["Comment réserver ?", ["Utilisez le formulaire de réservation de cette page : choisissez votre service et votre date, puis payez en ligne en toute sécurité. Une date n’est réservée qu’une fois votre paiement confirmé."]],
-        ["Quels moyens de paiement acceptez-vous ?", ["Cartes bancaires, Apple Pay et Google Pay, avec paiement sécurisé en ligne via Stripe. Un acompte peut bloquer votre date et le solde restant s’affiche au paiement."]],
+        ["Quels moyens de paiement acceptez-vous ?", ["Cartes bancaires, Apple Pay et Google Pay, avec paiement sécurisé en ligne via PayPal. Un acompte peut bloquer votre date et le solde restant s’affiche au paiement."]],
         ["Livrez-vous les locations ?", ["Oui. La livraison et la reprise sont possibles à Scranton et dans les environs moyennant un supplément. Appelez-nous ou écrivez-nous avec votre adresse et nous confirmerons."]],
         ["Où intervenez-vous ?", ["Nous sommes à Scranton, en Pennsylvanie, et nous servons les environs. Si votre événement est ailleurs, contactez-nous et nous vous dirons si nous pouvons vous aider."]],
         ["Combien de temps durent les séances portrait ?", ["Les séances portrait durent de 30 à 120 minutes. Les prix actuels sont affichés dans le formulaire de réservation."]],
