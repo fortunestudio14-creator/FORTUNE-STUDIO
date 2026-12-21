@@ -20,7 +20,7 @@ async function sendCode(email,code,lang){
   "<div style='display:inline-block;padding:16px 26px;border-radius:14px;background:linear-gradient(135deg,#f1d4bd,#bd8c65);color:#1a140f;font-size:32px;font-weight:800;letter-spacing:10px'>"+code+"</div>"+
   "<p style='margin:22px 0 0;color:#8d877e;font-size:13px;line-height:1.5'>"+t[2]+"</p></div>"+
   "<div style='padding:16px;text-align:center;color:#6f6a63;font-size:12px;border-top:1px solid #2c2620'>Fortune Studio LLC · Scranton, PA · 570-309-5776</div></div></div>";
- const r=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+process.env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:process.env.MAIL_FROM||"Fortune Studio <onboarding@resend.dev>",to:[email],subject:t[0]+": "+code,html})});
+ const r=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+process.env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:process.env.MAIL_FROM||"Fortune Studio <onboarding@resend.dev>",to:[email],subject:code+" is your Fortune Studio code",text:"Your Fortune Studio verification code is "+code+".\n\n"+t[1]+"\n"+t[2]+"\n\nFortune Studio LLC · 570-309-5776",html})});
  if(!r.ok){console.error("verify email failed",r.status,(await r.text()).slice(0,200));throw new Error("email_failed")}
 }
 
