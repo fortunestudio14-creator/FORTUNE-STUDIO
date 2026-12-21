@@ -58,7 +58,7 @@
     return '<svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="8" width="18" height="13" rx="2" fill="' + c[0] + '"/><rect x="1" y="5" width="20" height="5" rx="1.5" fill="' + c[0] + '"/><rect x="9.5" y="5" width="3" height="16" fill="' + c[1] + '"/><path d="M11 5c-3-5-8-3-5 0M11 5c3-5 8-3 5 0" stroke="' + c[1] + '" stroke-width="1.6" fill="none"/></svg>';
   }
 
-  var flakesOn = 0, maxFlakes = mobile ? 18 : 40, running = true;
+  var flakesOn = 0, maxFlakes = mobile ? 10 : 18, running = true;
   function flake() {
     if (!running || document.hidden || flakesOn >= maxFlakes) return;
     var s = document.createElement("i");
@@ -107,7 +107,8 @@
     off.setAttribute("aria-label", "Turn off the holiday animation");
     off.onclick = function () { running = false; root.remove(); off.remove(); try { sessionStorage.setItem("fs_xmas_off", "1"); } catch (e) {} };
     document.body.appendChild(off);
-    setInterval(flake, mobile ? 700 : 350);
+    setInterval(flake, mobile ? 1100 : 650);
+    var st = 0; addEventListener("scroll", function () { root.style.visibility = "hidden"; clearTimeout(st); st = setTimeout(function () { root.style.visibility = ""; }, 350); }, { passive: true });
     setTimeout(fly, 2500);
     setInterval(fly, mobile ? 30000 : 22000);
   }

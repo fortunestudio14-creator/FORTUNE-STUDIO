@@ -587,8 +587,8 @@ var map={Visitors:'/visitors',Payments:'/payments',Inbox:'/admin-inbox',Tests:'/
 document.querySelectorAll('#top button').forEach(function(b){var t=b.textContent;for(var k in map)if(t.indexOf(k)>-1){(function(u){b.onclick=function(){location.href=u}})(map[k])}});
 // Owner shortcut on the public site (this device only)
 var menu=document.getElementById('acctMenu');
-function scLabel(b){var on=false;try{on=localStorage.getItem('fs_owner')==='1'}catch(e){}b.textContent=on?'⚙️ Admin button on my site: ON':'⚙️ Admin button on my site: OFF'}
-if(menu){var sc=document.createElement('button');sc.type='button';sc.id='scBtn';scLabel(sc);sc.onclick=function(){try{var on=localStorage.getItem('fs_owner')==='1';if(on)localStorage.removeItem('fs_owner');else localStorage.setItem('fs_owner','1')}catch(e){}scLabel(sc);say('status',localStorage.getItem('fs_owner')==='1'?'✔ A small Admin button now shows on your website, on this device only.':'Admin button hidden on this device.')};var hr=menu.querySelector('hr');menu.insertBefore(sc,hr)}
+function scLabel(b){var on=false;try{on=localStorage.getItem('fs_owner')==='1'}catch(e){}b.textContent=on?'🔑 Secret admin access on my site: ON':'🔑 Secret admin access on my site: OFF'}
+if(menu){var sc=document.createElement('button');sc.type='button';sc.id='scBtn';scLabel(sc);sc.onclick=function(){try{var on=localStorage.getItem('fs_owner')==='1';if(on)localStorage.removeItem('fs_owner');else localStorage.setItem('fs_owner','1')}catch(e){}scLabel(sc);say('status',localStorage.getItem('fs_owner')==='1'?'✔ On this device: triple-click the logo on your website (or hold it 1 s on phone) to open the admin. Nothing is visible to visitors.':'Secret admin access is OFF on this device.')};var hr=menu.querySelector('hr');menu.insertBefore(sc,hr)}
 // When the editor opens: remember this device as the owner's, and offer Face ID / Touch ID once
 var app=document.getElementById('app'),done=false;
 function opened(){if(done||!app||getComputedStyle(app).display==='none')return;done=true;
