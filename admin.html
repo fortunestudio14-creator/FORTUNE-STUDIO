@@ -84,8 +84,15 @@ details>*:not(summary){margin-left:14px;margin-right:14px}details>*:last-child{m
 #top .tb-brand{gap:10px}.tb-logo{height:30px;width:auto;display:block}
 #top .gear{width:38px;height:38px;padding:0!important;display:grid;place-items:center;border-radius:11px}
 #top .gear svg{transition:transform .35s}#acct.open .gear svg,#top .gear:hover svg{transform:rotate(60deg)}
+</style><style id="login-mfa">
+#mfaBox{margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+#mfaBox h3{font-size:16px}
+#mfaCode{font:700 26px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.45em;text-align:center;padding:14px 10px}
+#mfaPk{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;font-size:15px}
+#mfaMore,#mfaOut{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;font-weight:500;text-decoration:underline;padding:6px}
+#bioOffer .card{text-align:center}#bioOffer .big{font-size:44px;line-height:1;margin:4px 0 10px}
 </style></head><body>
-<section id="login"><div class="brand"><img src="/admin-logo.png" alt="Fortune Studio" class="brand-logo"><span class="pill">Admin</span></div><h2>Welcome back</h2><p class="sub">Sign in to manage your website, bookings and payments.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><div style="position:relative"><input id="password" type="password" autocomplete="current-password" style="padding-right:54px"><button id="pwEye" type="button" aria-label="Show password" title="Show password" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:auto;margin:0;padding:6px 10px;background:#2a2e36;color:#fff;border:1px solid #454a55">👁</button></div><label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="remember" type="checkbox" checked style="width:auto;margin:0"> Keep me signed in on this device (next time Face ID, fingerprint or your laptop password opens it)</label><button id="signIn">Sign in</button><div id="mfaBox" style="display:none"><h3 id="mfaTitle" style="margin:14px 0 6px">Verify it is you</h3><div id="mfaEnroll" class="hint" style="display:none"><p>First time on this account: open an authenticator app (Google Authenticator, Microsoft Authenticator, Authy), scan this QR code or type the key, then enter the Backup code.</p><img id="mfaQr" alt="QR code" style="width:180px;height:180px;background:#fff;padding:6px;border-radius:8px"><p>Key: <code id="mfaKey" style="user-select:all"></code></p></div><button id="mfaPk" type="button" style="display:none">🔐 Open with Face ID / fingerprint / laptop password</button><button id="mfaMore" class="s" type="button" style="display:none">Face ID not working? Use the Backup code</button><div id="mfaBack"><label id="mfaLbl">Backup code</label><input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><button id="mfaGo">Verify</button><button id="mfaOut" class="s" type="button">Use another account</button></div></div><div class="status" id="loginStatus">Loading...</div><div class="foot">🔒 Private area · Fortune Studio LLC</div></section>
+<section id="login"><div class="brand"><img src="/admin-logo.png" alt="Fortune Studio" class="brand-logo"><span class="pill">Admin</span></div><h2>Welcome back</h2><p class="sub">Sign in to manage your website, bookings and payments.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><div style="position:relative"><input id="password" type="password" autocomplete="current-password" style="padding-right:54px"><button id="pwEye" type="button" aria-label="Show password" title="Show password" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:auto;margin:0;padding:6px 10px;background:#2a2e36;color:#fff;border:1px solid #454a55">👁</button></div><label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="remember" type="checkbox" checked style="width:auto;margin:0"> Keep me signed in on this device</label><button id="signIn">Sign in</button><div id="mfaBox" style="display:none"><h3 id="mfaTitle" style="margin:14px 0 6px">Verify it is you</h3><div id="mfaEnroll" class="hint" style="display:none"><p>First time on this account: open an authenticator app (Google Authenticator, Microsoft Authenticator, Authy), scan this QR code or type the key, then enter the Backup code.</p><img id="mfaQr" alt="QR code" style="width:180px;height:180px;background:#fff;padding:6px;border-radius:8px"><p>Key: <code id="mfaKey" style="user-select:all"></code></p></div><button id="mfaPk" type="button" style="display:none">🔐 Open with Face ID / fingerprint / laptop password</button><button id="mfaMore" class="s" type="button" style="display:none">Face ID not working? Use the Backup code</button><div id="mfaBack"><label id="mfaLbl">Backup code</label><input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><button id="mfaGo">Verify</button><button id="mfaOut" class="s" type="button">Use another account</button></div></div><div class="status" id="loginStatus">Loading...</div><div class="foot">🔒 Private area · Fortune Studio LLC</div></section>
 <div id="app">
 <div id="top"><div class="tb-brand"><img src="/admin-logo.png" alt="Fortune Studio" class="tb-logo"><span class="pill">Admin</span></div><button id="save">Save and publish</button><button id="vsBtn" class="s" title="Open the full visitors page in a new tab" onclick="window.open('/visitors','_blank')">📊 Visitors</button><button id="payBtn" class="s" title="See every payment, who paid and how much" onclick="window.open('/payments','_blank')">💵 Payments</button><button class="s" title="Open the private customer inbox" onclick="window.open('/admin-inbox','_blank')">💬 Inbox</button><button class="s" title="Open real system tests" onclick="window.open('/admin-tests','_blank')">🧪 Tests</button><button id="pkBtn" class="s" style="display:none"></button><button id="ncBtn" class="s" title="Choose if the backup code is asked when you sign in"></button><button id="exitEd" class="s" title="Leave the editor and open the live website">← Exit editor</button><button id="cpwBtn" class="s" type="button" title="Change the admin password">🔑 Change password</button><button id="logout" class="s">Sign out</button><div class="status" id="status">Click any text, link or button on the site (right side) to edit it.</div></div>
 <div id="side">
@@ -136,10 +143,10 @@ async function init(){
   if(cur){
     if(await noCode()){await enterAdmin();return}
     try{if(await pkUnlock()){await enterAdmin();return}}catch(e){} // Face ID / fingerprint / device PIN cancelled or failed: fall back to the code
-    say('loginStatus',pkGet()?'Welcome back. Use Face ID / fingerprint / laptop password, or type the code.':'Welcome back. Use Face ID / Touch ID to continue.');await askCode()}
+    say('loginStatus',pkGet()?'Welcome back. Use '+BIO+' or type your 6-digit code.':'Welcome back. Type the 6-digit code from your authenticator app.');await askCode()}
 }
 /* ===== Face ID / fingerprint / laptop PIN (Windows Hello, Touch ID) as a quick unlock on THIS device ===== */
-const PK='fs_admin_pk',LK='fs_admin_lock';
+const PK='fs_admin_pk',LK='fs_admin_lock';const BIO=(()=>{const u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u))return 'Face ID';if(/Macintosh|Mac OS X/.test(u))return 'Touch ID';if(/Windows/.test(u))return 'Windows Hello';if(/Android/.test(u))return 'fingerprint';return 'device unlock'})();
 const lockGet=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){return {}}};
 function lockLeft(){const l=lockGet();return l.until&&l.until>Date.now()?Math.ceil((l.until-Date.now())/60000):0}
 function lockFail(){const l=lockGet();l.n=(l.n||0)+1;if(l.n>=10){l.until=Date.now()+15*60000;l.n=0}try{localStorage.setItem(LK,JSON.stringify(l))}catch(e){}}
@@ -160,13 +167,13 @@ async function pkUnlock(){
 async function verified(){
   const t=((await sb.auth.getSession()).data.session||{}).access_token;if(!t)return false;
   try{const p=JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));return p.aal==='aal2'||(p.amr||[]).some(x=>x.method==='otp')}catch(e){return false}}
-async function pkRefresh(){const b=$('pkBtn');if(!await pkAvail()){b.style.display='none';return}b.style.display='';b.textContent=pkGet()?'🔓 Turn OFF Touch ID / PIN unlock':'🔐 Turn ON Touch ID / PIN unlock'}
+async function pkRefresh(){const b=$('pkBtn');if(!await pkAvail()){b.style.display='none';return}b.style.display='';b.textContent=pkGet()?'✅ '+BIO+' is ON · tap to turn off':'🔐 Turn on '+BIO}
 $('pkBtn').onclick=async()=>{ // direct click = the browser allows the Touch ID / PIN prompt
-  try{if(pkGet()){localStorage.removeItem(PK);say('status','Touch ID / PIN unlock is OFF on this device. You will type the code next time.')}
-  else{await pkEnable();say('status','✔ Touch ID / PIN unlock is ON for this device only. Next time, just confirm with your fingerprint or laptop password.')}}
+  try{if(pkGet()){localStorage.removeItem(PK);say('status',BIO+' is OFF on this device. You will type the code next time.')}
+  else{await pkEnable();say('status','✔ '+BIO+' is ON for this device. Next time, just confirm with '+BIO+'.')}}
   catch(e){say('status','Could not turn it on: '+(e&&e.message?e.message:e)+'. Choose "This device" / Touch ID in the browser box, not another phone.')}
   pkRefresh()};
-$('mfaPk').onclick=async()=>{try{if(await pkUnlock())await enterAdmin();else{showBack(true);say('loginStatus','Face ID is fine, but this new login still has to be verified with the backup code one time. After that, Face ID works again.')}}catch(e){say('loginStatus','Face ID did not work. Try again or choose Use backup code.');$('mfaMore').style.display='block';}};
+$('mfaPk').onclick=async()=>{try{if(await pkUnlock())await enterAdmin();else{showBack(true);say('loginStatus','Face ID is fine, but this new login still has to be verified with the backup code one time. After that, Face ID works again.')}}catch(e){say('loginStatus',BIO+' did not work. Try again or use the 6-digit code.');$('mfaMore').style.display='block';}};
 /* ===== Verification (authenticator app code) ===== */
 let MFA_ID=null,fails=0;
 function showBack(on){$('mfaBack').style.display=on?'block':'none';$('mfaMore').style.display=(!on&&pkGet())?'block':'none';$('mfaLbl').textContent='Backup code';if(on&&!$('mfaCode').matches(':focus'))try{$('mfaCode').focus()}catch(e){}}
@@ -573,4 +580,25 @@ var hint=side.querySelector(":scope>p.hint");
 order.forEach(function(o){var first=null;o[1].forEach(function(re){var d=find(re);if(!d)return;side.insertBefore(d,hint||null);if(!first)first=d});head(o[0],first)});
 ds.forEach(function(d){if(!d.previousElementSibling&&false){}});
 var t=find(/All texts/);if(t){var sm=t.querySelector("summary");sm.textContent="Texts (search and edit)"}
+})();</script><script>(function(){
+try{$('mfaPk').textContent='🔐 Sign in with '+BIO}catch(e){}
+// Tools open in the same tab (every admin page now has a tab bar to come back)
+var map={Visitors:'/visitors',Payments:'/payments',Inbox:'/admin-inbox',Tests:'/admin-tests'};
+document.querySelectorAll('#top button').forEach(function(b){var t=b.textContent;for(var k in map)if(t.indexOf(k)>-1){(function(u){b.onclick=function(){location.href=u}})(map[k])}});
+// Owner shortcut on the public site (this device only)
+var menu=document.getElementById('acctMenu');
+function scLabel(b){var on=false;try{on=localStorage.getItem('fs_owner')==='1'}catch(e){}b.textContent=on?'⚙️ Admin button on my site: ON':'⚙️ Admin button on my site: OFF'}
+if(menu){var sc=document.createElement('button');sc.type='button';sc.id='scBtn';scLabel(sc);sc.onclick=function(){try{var on=localStorage.getItem('fs_owner')==='1';if(on)localStorage.removeItem('fs_owner');else localStorage.setItem('fs_owner','1')}catch(e){}scLabel(sc);say('status',localStorage.getItem('fs_owner')==='1'?'✔ A small Admin button now shows on your website, on this device only.':'Admin button hidden on this device.')};var hr=menu.querySelector('hr');menu.insertBefore(sc,hr)}
+// When the editor opens: remember this device as the owner's, and offer Face ID / Touch ID once
+var app=document.getElementById('app'),done=false;
+function opened(){if(done||!app||getComputedStyle(app).display==='none')return;done=true;
+ try{if(localStorage.getItem('fs_owner_set')!=='1'){localStorage.setItem('fs_owner','1');localStorage.setItem('fs_owner_set','1');var b=document.getElementById('scBtn');b&&scLabel(b)}}catch(e){}
+ setTimeout(async function(){try{if(pkGet()||localStorage.getItem('fs_bio_asked')==='1'||!(await pkAvail()))return;
+  var m=document.createElement('div');m.className='modal on';m.id='bioOffer';
+  m.innerHTML='<div class="card"><div class="big">🔐</div><h3>Sign in faster with '+BIO+'?</h3><p class="hint" style="margin:6px 0 16px">Next time on this device, '+BIO+' replaces the 6-digit code. You can turn it off anytime in ⚙ Settings.</p><div class="row2"><button class="s" type="button" id="bioNo">Not now</button><button type="button" id="bioYes">Turn on '+BIO+'</button></div><div class="status" id="bioS" style="display:none;margin-top:10px"></div></div>';
+  document.body.appendChild(m);
+  document.getElementById('bioNo').onclick=function(){try{localStorage.setItem('fs_bio_asked','1')}catch(e){}m.remove()};
+  document.getElementById('bioYes').onclick=async function(){var st=document.getElementById('bioS');try{await pkEnable();localStorage.setItem('fs_bio_asked','1');st.style.display='block';st.textContent='✔ '+BIO+' is on for this device.';pkRefresh();setTimeout(function(){m.remove()},1400)}catch(e){st.style.display='block';st.textContent='Could not turn it on. In the browser box choose "This device" / '+BIO+', not a phone or security key.'}};
+ }catch(e){}},900)}
+if(app){new MutationObserver(opened).observe(app,{attributes:true,attributeFilter:['style']});opened()}
 })();</script></body></html>
