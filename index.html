@@ -399,7 +399,7 @@ body:has(#cw.open) #bfpill,body:has(#cw.open) #fsbook,body:has(#cw.open) #fsnudg
 <div id="s4" class="pane" hidden>
 <div class="fortune-pay-head"><button type="button" id="stx" class="fp-back" aria-label="Back">&#8592; <span>Back</span></button><div class="fortune-pay-brand"><span class="fortune-pay-mark">F</span><span><strong>Fortune Studio</strong><small>SECURE CHECKOUT</small></span></div></div>
 <div id="stc"></div>
-<div class="fortune-pay-foot"><span>&#128274; Encrypted payment &middot; Stripe &amp; PayPal</span><span>Fortune Studio LLC</span></div>
+<div class="fortune-pay-foot"><span>&#128274; Encrypted payment &middot; processed by PayPal</span><span>Fortune Studio LLC</span></div>
 </div>
 </dialog>
 
@@ -933,12 +933,13 @@ document.getElementById("stc").innerHTML="";var p4=document.getElementById("s4")
 }
 document.getElementById("stx").onclick=close;
 document.getElementById("book").addEventListener("close",function(){close()});
-// ---- PayPal button INSIDE the page (PayPal only opens its own small secure login window) ----
+// ---- Payment step: card fields in our own design, Apple Pay, Google Pay and PayPal (all processed by PayPal) ----
 var ppLoading=null;
+function loadScript(src){return new Promise(function(ok,no){var x=document.createElement("script");x.src=src;x.async=true;x.onload=ok;x.onerror=function(){no(new Error(src))};document.head.appendChild(x)})}
 function paypalJs(id){
 if(window.paypal&&window.paypal.Buttons)return Promise.resolve();
 if(ppLoading)return ppLoading;
-ppLoading=new Promise(function(ok,no){var x=document.createElement("script");x.src="https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(id)+"&currency=USD&intent=capture&components=buttons&disable-funding=credit,paylater,venmo";x.onload=ok;x.onerror=function(){ppLoading=null;no(new Error("paypal.js"))};document.head.appendChild(x)});
+ppLoading=loadScript("https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(id)+"&currency=USD&intent=capture&components=buttons,card-fields,applepay,googlepay&disable-funding=card,credit,paylater,venmo").catch(function(e){ppLoading=null;throw e});
 return ppLoading;
 }
 function payErr(status,j){
@@ -946,30 +947,98 @@ j=j||{};
 if(status==409){if(j.error==="coupon"&&window.fsCpnErr)return fsCpnErr(j.reason);if(j.error==="time"&&window.fsTimeErr)return fsTimeErr();return t("ptk")}
 return t("pErr");
 }
+var FSP_CSS='#fsp{max-width:460px;margin:18px auto 6px;font-family:Outfit,Arial,sans-serif;color:#f4efe6}'+
+'#fsp .amt{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px;border:1px solid #ffffff1f;border-radius:16px;background:#ffffff08;margin-bottom:14px}#fsp .amt span{color:#a29d94;font-size:.9rem}#fsp .amt b{font-size:1.35rem;color:#e8b99f}'+
+'#fsp .opt{border:1px solid #ffffff1f;border-radius:16px;margin-bottom:10px;background:#ffffff06;transition:border-color .2s,background .2s;overflow:hidden}#fsp .opt.on{border-color:#e8b99f;background:#e8b99f0d}'+
+'#fsp .oh{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;width:100%;background:none;border:0;color:inherit;font:600 1rem Outfit,Arial,sans-serif;text-align:left}'+
+'#fsp .rd{width:20px;height:20px;border-radius:50%;border:2px solid #ffffff55;flex:none;display:grid;place-items:center}#fsp .on .rd{border-color:#e8b99f}#fsp .on .rd:after{content:"";width:10px;height:10px;border-radius:50%;background:#e8b99f}'+
+'#fsp .lg{margin-left:auto;display:flex;gap:5px;align-items:center}#fsp .lg i{font-style:normal;font:800 9px/1 Arial,sans-serif;padding:5px 6px;border-radius:4px;background:#fff;color:#1a1f71}'+
+'#fsp .ob{display:none;padding:0 16px 16px}#fsp .on .ob{display:block}'+
+'#fsp .fld{height:52px;margin-bottom:8px}#fsp .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
+'#fsp .pay{width:100%;height:52px;border:0;border-radius:999px;background:linear-gradient(135deg,#f1d4bd,#bd8c65);color:#1a140f;font:700 1.02rem Outfit,Arial,sans-serif;cursor:pointer;margin-top:6px}#fsp .pay:disabled{opacity:.6;cursor:wait}'+
+'#fsp .note{color:#a29d94;font-size:.82rem;text-align:center;margin:12px 0 0}#fsp .err{display:none;margin:12px 0 0;color:#ffb4a8;text-align:center;font-size:.9rem}'+
+'#fsp apple-pay-button{--apple-pay-button-width:100%;--apple-pay-button-height:50px;--apple-pay-button-border-radius:999px;display:block}#fsp #fsgp button{width:100%!important;border-radius:999px!important}';
+function cardBox(){return '<div id="fsc-name" class="fld"></div><div id="fsc-num" class="fld"></div><div class="row2"><div id="fsc-exp" class="fld"></div><div id="fsc-cvv" class="fld"></div></div><button type="button" class="pay" id="fsc-pay">Pay</button>'}
+function billing(body){var m=String(body.address||"").match(/^\s*(.+?),\s*([^,]+?),\s*([A-Za-z]{2})\s*,?\s*(\d{5})/);return m?{addressLine1:m[1],adminArea2:m[2],adminArea1:m[3].toUpperCase(),postalCode:m[4],countryCode:"US"}:null}
 window.openPayPal=async function(body){
 var r=await fetch("/api/paypal-create");var cfg=await r.json().catch(function(){return{}});
 if(!r.ok||!cfg.clientId)throw new Error("paypal config");
 await paypalJs(cfg.clientId);
+var P=window.paypal,due=(document.getElementById("due")||{}).textContent||"",amount=String(due).replace(/[^0-9.]/g,"")||"0";
 var box=document.getElementById("stc");
-box.innerHTML='<div style="max-width:420px;margin:26px auto 14px"><p style="text-align:center;margin:0 0 6px;font:600 1.02rem Outfit,Arial,sans-serif">'+'Pay with PayPal</p><p style="text-align:center;margin:0 0 20px;color:#a29d94;font-size:.85rem">Press the button below. PayPal will ask you to log in securely.</p><div id="ppb" style="background:#fff;border-radius:18px;padding:18px"></div><p id="ppe" role="alert" style="display:none;margin:14px 0 0;color:#ffb4a8;text-align:center;font-size:.9rem"></p></div>';
+if(!document.getElementById("fsp-css")){var st=document.createElement("style");st.id="fsp-css";st.textContent=FSP_CSS;document.head.appendChild(st)}
+box.innerHTML='<div id="fsp"><div class="amt"><span>Amount to pay now</span><b>'+due+'</b></div>'+
+'<div class="opt on" data-m="card"><button type="button" class="oh"><span class="rd"></span>Credit or debit card<span class="lg"><i>VISA</i><i style="color:#eb001b">MC</i><i style="color:#ff6000">DISC</i><i style="color:#2e77bb">AMEX</i></span></button><div class="ob">'+cardBox()+'</div></div>'+
+'<div class="opt" data-m="apple" hidden><button type="button" class="oh"><span class="rd"></span>Apple Pay<span class="lg"><i style="background:#000;color:#fff">&#63743; Pay</i></span></button><div class="ob" id="fsap"></div></div>'+
+'<div class="opt" data-m="google" hidden><button type="button" class="oh"><span class="rd"></span>Google Pay<span class="lg"><i style="color:#3c4043">G Pay</i></span></button><div class="ob" id="fsgp"></div></div>'+
+'<div class="opt" data-m="paypal"><button type="button" class="oh"><span class="rd"></span>PayPal<span class="lg"><i style="color:#003087">PayPal</i></span></button><div class="ob"><div id="ppb"></div></div></div>'+
+'<p class="err" id="ppe" role="alert"></p><p class="note">&#128274; Secure checkout. Your card is processed by PayPal; we never see or store it.</p></div>';
 showPay();
-var err=function(x){var e=document.getElementById("ppe");if(e){e.textContent=x;e.style.display="block"}};
-window.paypal.Buttons({
-style:{layout:"vertical",color:"gold",shape:"pill",label:"pay",height:50},
-createOrder:async function(){
+document.getElementById("fsc-pay").textContent="Pay "+due;
+var err=function(x){var e=document.getElementById("ppe");if(e){e.textContent=x;e.style.display=x?"block":"none"}};
+box.querySelectorAll("#fsp .oh").forEach(function(h){h.onclick=function(){box.querySelectorAll("#fsp .opt").forEach(function(o){o.classList.toggle("on",o===h.parentNode)});err("")}});
+async function createOrder(){
+err("");
 var rr=await fetch("/api/paypal-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({},body,{inline:true}))});
 var jj=await rr.json().catch(function(){return{}});
 if(!rr.ok||!jj.orderId){console.error("PayPal create:",rr.status,jj.detail||jj.error||"");err(payErr(rr.status,jj));throw new Error("create")}
 return jj.orderId;
-},
-onApprove:async function(d){
-var rr=await fetch("/api/paypal-capture",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId:d.orderID})});
+}
+async function capture(orderID){
+var rr=await fetch("/api/paypal-capture",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId:orderID})});
 var jj=await rr.json().catch(function(){return{}});
-if(!rr.ok){console.error("PayPal capture:",rr.status,jj.error||"");err("We could not confirm your PayPal payment automatically. Please contact Fortune Studio LLC at 570-309-5776 before paying again.");return}
+if(!rr.ok){console.error("PayPal capture:",rr.status,jj.error||"");err("We could not confirm your payment automatically. Please contact Fortune Studio LLC at 570-309-5776 before paying again.");return false}
 finishPaymentDialog().then(function(){var b=document.getElementById("book");if(b&&b.open)b.close();window.fsPaid()});
-},
-onError:function(e){console.error("PayPal error",e);err(t("pErr"))}
-}).render("#ppb");
+return true;
+}
+// 1) Card fields drawn in our own design
+try{
+var cf=P.CardFields({
+createOrder:createOrder,
+onApprove:function(d){return capture(d.orderID)},
+onError:function(e){console.error("Card error",e);err("Your card could not be charged. Check the details or try another card.");var b=document.getElementById("fsc-pay");if(b){b.disabled=false;b.textContent="Pay "+due}},
+style:{"input":{"font-size":"16px","font-family":"Arial, sans-serif","color":"#1a140f","padding":"14px","border-radius":"12px","border":"1px solid #d9d2c8","background":"#ffffff"},":focus":{"border":"1px solid #bd8c65","box-shadow":"0 0 0 3px rgba(232,185,159,.35)"},".invalid":{"color":"#c0392b"}}
+});
+if(cf.isEligible()){
+cf.NameField({placeholder:"Name on card"}).render("#fsc-name");
+cf.NumberField({placeholder:"Card number"}).render("#fsc-num");
+cf.ExpiryField({placeholder:"MM / YY"}).render("#fsc-exp");
+cf.CVVField({placeholder:"CVC"}).render("#fsc-cvv");
+document.getElementById("fsc-pay").onclick=function(){var b=this;b.disabled=true;b.textContent="Processing…";var ba=billing(body);
+cf.submit(ba?{billingAddress:ba}:undefined).catch(function(e){console.error(e);err("Please check the card details and try again.");b.disabled=false;b.textContent="Pay "+due})};
+}else{throw new Error("card fields not eligible")}
+}catch(e){
+console.warn("Card fields unavailable, using PayPal card button",e);
+var ob=box.querySelector('[data-m="card"] .ob');ob.innerHTML='<div id="ppcard"></div>';
+P.Buttons({fundingSource:P.FUNDING.CARD,style:{shape:"pill",height:50},createOrder:createOrder,onApprove:function(d){return capture(d.orderID)},onError:function(){err(t("pErr"))}}).render("#ppcard");
+}
+// 2) PayPal button
+P.Buttons({fundingSource:P.FUNDING.PAYPAL,style:{layout:"vertical",color:"gold",shape:"pill",label:"pay",height:50},createOrder:createOrder,onApprove:function(d){return capture(d.orderID)},onError:function(e){console.error("PayPal error",e);err(t("pErr"))}}).render("#ppb");
+// 3) Apple Pay (Safari / Apple devices only)
+(async function(){try{
+if(!window.ApplePaySession||!ApplePaySession.canMakePayments()||!P.Applepay)return;
+if(!window.customElements||!customElements.get("apple-pay-button"))await loadScript("https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js");
+var ap=P.Applepay(),c=await ap.config();if(!c.isEligible)return;
+var host=document.getElementById("fsap");host.innerHTML='<apple-pay-button buttonstyle="white" type="pay" locale="en"></apple-pay-button>';
+box.querySelector('[data-m="apple"]').hidden=false;
+host.firstChild.addEventListener("click",function(){
+err("");
+var s=new ApplePaySession(4,{countryCode:c.countryCode,merchantCapabilities:c.merchantCapabilities,supportedNetworks:c.supportedNetworks,currencyCode:"USD",requiredBillingContactFields:["postalAddress"],total:{label:"Fortune Studio LLC",type:"final",amount:amount}});
+s.onvalidatemerchant=function(ev){ap.validateMerchant({validationUrl:ev.validationURL,displayName:"Fortune Studio LLC"}).then(function(v){s.completeMerchantValidation(v.merchantSession)}).catch(function(e){console.error(e);s.abort();err(t("pErr"))})};
+s.onpaymentauthorized=async function(ev){try{var id=await createOrder();await ap.confirmOrder({orderId:id,token:ev.payment.token,billingContact:ev.payment.billingContact});s.completePayment(ApplePaySession.STATUS_SUCCESS);await capture(id)}catch(e){console.error(e);s.completePayment(ApplePaySession.STATUS_FAILURE);err(t("pErr"))}};
+s.begin();
+});
+}catch(e){console.warn("Apple Pay unavailable",e)}})();
+// 4) Google Pay
+(async function(){try{
+if(!P.Googlepay)return;
+if(!(window.google&&google.payments&&google.payments.api))await loadScript("https://pay.google.com/gp/p/js/pay.js");
+var gp=P.Googlepay(),c=await gp.config();if(!c.isEligible)return;
+var client=new google.payments.api.PaymentsClient({environment:cfg.env==="live"?"PRODUCTION":"TEST",paymentDataCallbacks:{onPaymentAuthorized:async function(pd){try{var id=await createOrder();var res=await gp.confirmOrder({orderId:id,paymentMethodData:pd.paymentMethodData});if(res.status==="PAYER_ACTION_REQUIRED")await gp.initiatePayerAction({orderId:id});var ok=await capture(id);return {transactionState:ok?"SUCCESS":"ERROR",error:ok?undefined:{intent:"PAYMENT_AUTHORIZATION",message:"Payment could not be confirmed",reason:"PAYMENT_DATA_INVALID"}}}catch(e){console.error(e);return {transactionState:"ERROR",error:{intent:"PAYMENT_AUTHORIZATION",message:"Payment failed",reason:"PAYMENT_DATA_INVALID"}}}}}});
+var ready=await client.isReadyToPay({apiVersion:c.apiVersion,apiVersionMinor:c.apiVersionMinor,allowedPaymentMethods:c.allowedPaymentMethods});if(!ready.result)return;
+var btn=client.createButton({buttonColor:"white",buttonType:"pay",buttonRadius:26,buttonSizeMode:"fill",onClick:function(){err("");client.loadPaymentData({apiVersion:c.apiVersion,apiVersionMinor:c.apiVersionMinor,allowedPaymentMethods:c.allowedPaymentMethods,merchantInfo:c.merchantInfo,transactionInfo:{countryCode:c.countryCode||"US",currencyCode:"USD",totalPriceStatus:"FINAL",totalPrice:amount,totalPriceLabel:"Total"},callbackIntents:["PAYMENT_AUTHORIZATION"]}).catch(function(e){if(e&&e.statusCode!=="CANCELED")console.error(e)})}});
+var host=document.getElementById("fsgp");host.style.height="50px";host.appendChild(btn);box.querySelector('[data-m="google"]').hidden=false;
+}catch(e){console.warn("Google Pay unavailable",e)}})();
 };
 window.openPay=async function(j){
 if(!j.publishableKey)throw new Error("pk");
