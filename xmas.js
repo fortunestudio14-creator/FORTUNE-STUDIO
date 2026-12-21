@@ -8,10 +8,10 @@
     var today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
     if (today < START || today >= END) return;
     if (/cmsedit=1/.test(location.search)) return;
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   } catch (e) { return; }
 
   var mobile = Math.min(innerWidth, innerHeight) < 700;
+  var calm = false; try { calm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {} // gentler version for people who limit motion on their phone
   var css = document.createElement("style");
   css.textContent =
     "#fsX{position:fixed;inset:0;pointer-events:none;z-index:2147482000;overflow:hidden}" +
@@ -58,7 +58,7 @@
     return '<svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="8" width="18" height="13" rx="2" fill="' + c[0] + '"/><rect x="1" y="5" width="20" height="5" rx="1.5" fill="' + c[0] + '"/><rect x="9.5" y="5" width="3" height="16" fill="' + c[1] + '"/><path d="M11 5c-3-5-8-3-5 0M11 5c3-5 8-3 5 0" stroke="' + c[1] + '" stroke-width="1.6" fill="none"/></svg>';
   }
 
-  var flakesOn = 0, maxFlakes = mobile ? 10 : 18, running = true;
+  var flakesOn = 0, maxFlakes = calm ? 6 : (mobile ? 10 : 18), running = true;
   function flake() {
     if (!running || document.hidden || flakesOn >= maxFlakes) return;
     var s = document.createElement("i");
@@ -110,7 +110,7 @@
     setInterval(flake, mobile ? 1100 : 650);
     var st = 0; addEventListener("scroll", function () { root.style.visibility = "hidden"; clearTimeout(st); st = setTimeout(function () { root.style.visibility = ""; }, 180); }, { passive: true });
     setTimeout(fly, 1200);
-    setInterval(fly, mobile ? 14000 : 12000);
+    setInterval(fly, calm ? 25000 : (mobile ? 14000 : 12000));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

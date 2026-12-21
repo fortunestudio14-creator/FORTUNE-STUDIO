@@ -374,6 +374,12 @@ body:has(#cw.open) #bfpill,body:has(#cw.open) #fsbook,body:has(#cw.open) #fsnudg
 .fsm .fsm-lg i.ap{background:#000;color:#fff;border:1px solid #444;font-size:11px}.fsm .fsm-lg i.gp{color:#3c4043}.fsm .fsm-lg i.pp{color:#003087;font-style:italic}.fsm .fsm-lg i.pp span{color:#0079c1}
 .fsm .pm-dot{display:none}
 @media(max-width:560px){.fsm{grid-template-columns:1fr!important}.fsm label{min-height:76px}}
+#book .phw{height:52px;border-radius:14px;background:#101010;border:1px solid #2e2e2e;overflow:hidden}
+#book .phw:focus-within{outline:none;border-color:#e8b99f;box-shadow:0 0 0 4px #e8b99f22}
+#book .phw #tl{height:100%!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0 14px!important;font-size:16px;letter-spacing:.02em}
+#book .phw .phc{margin:0;padding:0 12px 0 14px;border-radius:0;border-right:1px solid #2e2e2e;gap:8px;font-weight:600}
+#book .phw .phc img{width:22px;height:16px}
+@media(max-width:640px){#book .row{grid-template-columns:1fr!important;gap:0}#book .row>div{margin-bottom:2px}#book .phone-help{font-size:.75rem}}
 </style><link rel="preconnect" href="https://www.paypal.com"><link rel="preconnect" href="https://www.paypalobjects.com" crossorigin><link rel="dns-prefetch" href="https://applepay.cdn-apple.com"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="fc"><circle cx="12" cy="12" r="12"/></clipPath></defs><symbol id="f-us" viewBox="0 0 24 24"><g clip-path="url(#fc)"><rect width="24" height="24" fill="#fff"/><g fill="#b22234"><rect width="24" height="2.4"/><rect y="4.8" width="24" height="2.4"/><rect y="9.6" width="24" height="2.4"/><rect y="14.4" width="24" height="2.4"/><rect y="19.2" width="24" height="2.4"/></g><rect width="12" height="12.2" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2.2" r=".55"/><circle cx="2" cy="5" r=".55"/><circle cx="2" cy="7.8" r=".55"/><circle cx="2" cy="10.6" r=".55"/><circle cx="4.6" cy="2.2" r=".55"/><circle cx="4.6" cy="5" r=".55"/><circle cx="4.6" cy="7.8" r=".55"/><circle cx="4.6" cy="10.6" r=".55"/><circle cx="7.2" cy="2.2" r=".55"/><circle cx="7.2" cy="5" r=".55"/><circle cx="7.2" cy="7.8" r=".55"/><circle cx="7.2" cy="10.6" r=".55"/><circle cx="9.8" cy="2.2" r=".55"/><circle cx="9.8" cy="5" r=".55"/><circle cx="9.8" cy="7.8" r=".55"/><circle cx="9.8" cy="10.6" r=".55"/></g></g></symbol><symbol id="f-es" viewBox="0 0 24 24"><g clip-path="url(#fc)"><rect width="24" height="24" fill="#c60b1e"/><rect y="6" width="24" height="12" fill="#ffc400"/></g></symbol><symbol id="f-fr" viewBox="0 0 24 24"><g clip-path="url(#fc)"><rect width="8" height="24" fill="#0055a4"/><rect x="8" width="8" height="24" fill="#fff"/><rect x="16" width="8" height="24" fill="#ef4135"/></g></symbol></svg>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MXQVKXHB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1024,9 +1030,9 @@ function pick(m){var o=box.querySelector('#fsp .opt[data-m="'+m+'"]');if(!o||o.h
 window.__fsPick=function(m){if(m===want)pick(m)};pick(want||"card");
 var err=function(x){var e=document.getElementById("ppe");if(e){e.textContent=x;e.style.display=x?"block":"none"}};
 box.querySelectorAll("#fsp .oh").forEach(function(h){h.onclick=function(){box.querySelectorAll("#fsp .opt").forEach(function(o){o.classList.toggle("on",o===h.parentNode)});err("")}});
-async function createOrder(){
+async function createOrder(src){
 err("");
-var rr=await fetch("/api/paypal-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({},body,{inline:true}))});
+var rr=await fetch("/api/paypal-create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({},body,{inline:true,src:src==="card"?"card":""}))});
 var jj=await rr.json().catch(function(){return{}});
 if(!rr.ok||!jj.orderId){console.error("PayPal create:",rr.status,jj.detail||jj.error||"");err(payErr(rr.status,jj));throw new Error("create")}
 return jj.orderId;
@@ -1034,14 +1040,14 @@ return jj.orderId;
 async function capture(orderID){
 var rr=await fetch("/api/paypal-capture",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId:orderID})});
 var jj=await rr.json().catch(function(){return{}});
-if(!rr.ok){console.error("PayPal capture:",rr.status,jj.error||"");err("We could not confirm your payment automatically. Please contact Fortune Studio LLC at 570-309-5776 before paying again.");return false}
+if(!rr.ok){console.error("PayPal capture:",rr.status,jj.error||"");err(jj.error==="taken"?t("ptk"):jj.error==="card_verification_failed"?"Your bank could not verify this card. No money was taken. Please try another card or payment method.":"We could not confirm your payment automatically. Please contact Fortune Studio LLC at 570-309-5776 before paying again.");var pb=document.getElementById("fsc-pay");if(pb){pb.disabled=false;pb.textContent="Pay "+due}return false}
 finishPaymentDialog().then(function(){var b=document.getElementById("book");if(b&&b.open)b.close();window.fsPaid()});
 return true;
 }
 // 1) Card fields drawn in our own design
 try{
 var cf=P.CardFields({
-createOrder:createOrder,
+createOrder:function(){return createOrder("card")},
 onApprove:function(d){return capture(d.orderID)},
 onError:function(e){console.error("Card error",e);err("Your card could not be charged. Check the details or try another card.");var b=document.getElementById("fsc-pay");if(b){b.disabled=false;b.textContent="Pay "+due}},
 style:{"input":{"font-size":"16px","font-family":"Arial, sans-serif","color":"#1a140f","padding":"14px","border-radius":"12px","border":"1px solid #d9d2c8","background":"#ffffff"},":focus":{"border":"1px solid #bd8c65","box-shadow":"0 0 0 3px rgba(232,185,159,.35)"},".invalid":{"color":"#c0392b"}}
