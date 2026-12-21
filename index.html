@@ -336,6 +336,44 @@ body:has(#cw.open) #bfpill,body:has(#cw.open) #fsbook,body:has(#cw.open) #fsnudg
 #nv{background:rgba(10,10,10,.94)!important}
 #mq,.mq div{will-change:transform}
 .rv{transition:opacity .28s ease,transform .28s ease!important}
+</style><style id="fs-book-modern">
+#book .steps{gap:8px;counter-reset:st}
+#book .steps span{border:0;border-radius:999px;background:#1d1d1d;padding:10px 14px;text-align:center;font-size:.8rem;letter-spacing:.02em;position:relative;overflow:hidden}
+#book .steps span:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#f1d4bd,#bd8c65);transition:width .4s}
+#book .steps span.on{background:#2a221d;color:#f4efe6}#book .steps span.on:after{width:100%}
+#book .steps span.dn{background:#17251c;color:#8fe0a8}#book .steps span.dn:after{width:100%;background:#4cc27a}
+#book .opt{background:linear-gradient(160deg,#1c1c1c,#141414);border:1px solid #2c2c2c;border-radius:20px;transition:transform .2s,border-color .2s,box-shadow .2s}
+#book .opt:hover{transform:translateY(-2px);border-color:#5a4a40}
+#book .opt:has(input:checked){border-color:#e8b99f;box-shadow:0 0 0 1px #e8b99f,0 14px 34px -14px #e8b99f66;background:linear-gradient(160deg,#261f1a,#171413)}
+#book input:not([type=radio]):not([type=checkbox]):not([type=range]),#book select,#book textarea{height:52px;border-radius:14px;background:#101010;border:1px solid #2e2e2e;padding:0 16px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+#book textarea{height:auto;padding:14px 16px}
+#book input:focus,#book select:focus,#book textarea:focus{outline:none;border-color:#e8b99f;box-shadow:0 0 0 4px #e8b99f22}
+#book label{font-weight:500;letter-spacing:.01em}
+#book .cal-h{font-size:1.15rem;font-weight:600;margin:4px 0 14px}
+#book .cal-h button{width:40px;height:40px;background:#1b1b1b;border-color:#2e2e2e;transition:background .2s,border-color .2s}#book .cal-h button:hover{border-color:#e8b99f;background:#2a221d}
+#book .cal{gap:7px}
+#book .cal b{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#8d877e;padding-bottom:4px}
+#book .cal button{border-radius:14px;background:#191919;border-color:#272727;font-weight:500;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
+#book .cal button:not(:disabled):not(.past):hover{transform:translateY(-2px);border-color:#e8b99f;background:#221c18}
+#book .cal button.sel{background:linear-gradient(135deg,#f1d4bd,#bd8c65);color:#1a140f;border-color:transparent;box-shadow:0 10px 24px -10px #e8b99f;font-weight:700}
+#book .cal button:disabled:not(.past){background:#2a1616;color:#7a5555;border-color:transparent}
+#book .sum{border-radius:16px;background:#141414;border-color:#2a2a2a}
+#book .tot{border-top-color:#2a2a2a}
+#book .btn{border-radius:999px;min-height:52px;font-weight:700;letter-spacing:.01em}
+#book .pw label{border-radius:16px;background:#151515;border-color:#2c2c2c}
+/* payment method tiles */
+.fsm{grid-template-columns:1fr 1fr!important;gap:10px!important}
+.fsm label{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;gap:4px 12px!important;padding:16px!important;border-radius:18px!important;min-height:92px}
+.fsm label[hidden]{display:none!important}
+.fsm .fsm-ic{grid-row:1/3;width:42px;height:42px;border-radius:12px;background:#222;display:grid;place-items:center;color:#f4efe6;transition:background .2s}
+.fsm label:has(input:checked) .fsm-ic{background:linear-gradient(135deg,#f1d4bd,#bd8c65);color:#1a140f}
+.fsm .fsm-t{display:flex;flex-direction:column;min-width:0}.fsm .fsm-t b{font-size:1rem;color:#f4efe6}.fsm .fsm-t small{color:#9b978e;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsm .fsm-lg{grid-column:2;display:flex;gap:5px}
+.fsm .fsm-lg i{font-style:normal;font:800 10px/1 Arial,sans-serif;padding:4px 7px;border-radius:5px;background:#fff;color:#1a1f71;display:inline-flex;align-items:center}
+.fsm .fsm-lg i.m{background:#fff;padding:3px 5px}.fsm .fsm-lg i.m em{width:12px;height:12px;border-radius:50%;background:#eb001b;display:block}.fsm .fsm-lg i.m em+em{background:#f79e1b;margin-left:-5px;opacity:.9}
+.fsm .fsm-lg i.ap{background:#000;color:#fff;border:1px solid #444;font-size:11px}.fsm .fsm-lg i.gp{color:#3c4043}.fsm .fsm-lg i.pp{color:#003087;font-style:italic}.fsm .fsm-lg i.pp span{color:#0079c1}
+.fsm .pm-dot{display:none}
+@media(max-width:560px){.fsm{grid-template-columns:1fr!important}.fsm label{min-height:76px}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="fc"><circle cx="12" cy="12" r="12"/></clipPath></defs><symbol id="f-us" viewBox="0 0 24 24"><g clip-path="url(#fc)"><rect width="24" height="24" fill="#fff"/><g fill="#b22234"><rect width="24" height="2.4"/><rect y="4.8" width="24" height="2.4"/><rect y="9.6" width="24" height="2.4"/><rect y="14.4" width="24" height="2.4"/><rect y="19.2" width="24" height="2.4"/></g><rect width="12" height="12.2" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2.2" r=".55"/><circle cx="2" cy="5" r=".55"/><circle cx="2" cy="7.8" r=".55"/><circle cx="2" cy="10.6" r=".55"/><circle cx="4.6" cy="2.2" r=".55"/><circle cx="4.6" cy="5" r=".55"/><circle cx="4.6" cy="7.8" r=".55"/><circle cx="4.6" cy="10.6" r=".55"/><circle cx="7.2" cy="2.2" r=".55"/><circle cx="7.2" cy="5" r=".55"/><circle cx="7.2" cy="7.8" r=".55"/><circle cx="7.2" cy="10.6" r=".55"/><circle cx="9.8" cy="2.2" r=".55"/><circle cx="9.8" cy="5" r=".55"/><circle cx="9.8" cy="7.8" r=".55"/><circle cx="9.8" cy="10.6" r=".55"/></g></g></symbol><symbol id="f-es" viewBox="0 0 24 24"><g clip-path="url(#fc)"><rect width="24" height="24" fill="#c60b1e"/><rect y="6" width="24" height="12" fill="#ffc400"/></g></symbol><symbol id="f-fr" viewBox="0 0 24 24"><g clip-path="url(#fc)"><rect width="8" height="24" fill="#0055a4"/><rect x="8" width="8" height="24" fill="#fff"/><rect x="16" width="8" height="24" fill="#ef4135"/></g></symbol></svg>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MXQVKXHB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -391,9 +429,11 @@ body:has(#cw.open) #bfpill,body:has(#cw.open) #fsbook,body:has(#cw.open) #fsnudg
 <div class="row"><div><label for="fn" data-i="fn"></label><input id="fn" autocomplete="given-name"></div><div><label for="ln" data-i="ln"></label><input id="ln" autocomplete="family-name"></div></div><div class="row"><div><label for="tl" data-i="tel"></label><div class="phw" id="phw"><span class="phc ph-fixed" aria-label="United States phone code"><img src="https://flagcdn.com/w40/us.png" alt="United States" width="22" height="16"><span>+1</span></span><input id="tl" type="tel" inputmode="numeric" placeholder="(570) 309-5776" autocomplete="tel-national" maxlength="14" aria-describedby="phone-help"></div><small id="phone-help" class="phone-help">U.S. phone numbers only · Service available in the United States</small></div><div><label for="em" data-i="eml"></label><input id="em" type="email" autocomplete="email"></div></div><label for="ad" data-i="ad"></label><input id="ad" data-ph="sad" autocomplete="address-line1"><input id="ad2" data-ph="ap" autocomplete="address-line2" style="margin-top:8px"><div class="row" style="margin-top:8px"><div><label for="cy" data-i="cy"></label><input id="cy" autocomplete="address-level2"></div><div><label for="sa" data-i="sa"></label><select id="sa" autocomplete="address-level1"><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option selected>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></div></div><label for="zp" data-i="zp"></label><input id="zp" inputmode="numeric" maxlength="5" autocomplete="postal-code" style="max-width:200px"><label data-i="pwhen"></label><div class="pw"><label><input type="radio" name="pp" value="full" checked><span data-i="pfull"></span><small id="pfa"></small></label><label><input type="radio" name="pp" value="dep"><span id="pdl"></span><small id="pda"></small></label></div>
 <div class="tot" style="font-size:.95rem;color:var(--mu);border:0;margin:16px 0 0;padding:0"><span data-i="sub"></span><span id="sb">$0</span></div><div class="tot" style="font-size:.95rem;color:var(--mu);border:0;margin:6px 0 0;padding:0"><span id="txl"></span><span id="tx">$0</span></div><div class="tot"><span data-i="tt"></span><b id="tv">$0</b></div><div class="tot" style="font-size:1rem;border:0;margin:6px 0 0;padding:0"><span data-i="due"></span><b id="due">$0</b></div><div class="tot" id="blr" style="font-size:.95rem;color:var(--mu);border:0;margin:6px 0 0;padding:0"><span data-i="bal"></span><b id="bl">$0</b></div>
 <div style="margin-top:20px"><label style="display:block;font-weight:650;margin-bottom:10px">Payment method</label>
-<div class="pw pm">
-
-<label><input type="radio" name="paymethod" value="paypal" checked><i class="pm-dot"></i><span class="pm-t"><b>PayPal</b><small>PayPal account or debit / credit card, right here on the site</small></span><span class="pm-logos pm-pp"><svg viewBox="0 0 90 24" width="84" height="22" aria-label="PayPal" role="img"><text x="0" y="19" font-family="Verdana,Arial,sans-serif" font-weight="800" font-style="italic" font-size="20" fill="#003087">Pay</text><text x="35" y="19" font-family="Verdana,Arial,sans-serif" font-weight="800" font-style="italic" font-size="20" fill="#009cde">Pal</text></svg></span></label>
+<div class="pw pm fsm">
+<label data-pm="card"><input type="radio" name="paymethod" value="paypal" data-pm="card" checked><span class="fsm-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><span class="fsm-t"><b>Card</b><small>Visa · Mastercard · Amex · Discover</small></span><span class="fsm-lg"><i class="v">VISA</i><i class="m"><em></em><em></em></i></span></label>
+<label data-pm="apple" class="fsm-apple" hidden><input type="radio" name="paymethod" value="paypal" data-pm="apple"><span class="fsm-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.3z"/></svg></span><span class="fsm-t"><b>Apple Pay</b><small>Face ID or Touch ID</small></span><span class="fsm-lg"><i class="ap">&#63743;Pay</i></span></label>
+<label data-pm="google"><input type="radio" name="paymethod" value="paypal" data-pm="google"><span class="fsm-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.8 8.1 22 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.4 2 12s.4 3.2 1.1 4.6L6.4 14z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8C17 3 14.7 2 12 2 8.1 2 4.7 4.2 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1z"/></svg></span><span class="fsm-t"><b>Google Pay</b><small>Fast and secure</small></span><span class="fsm-lg"><i class="gp">G&nbsp;Pay</i></span></label>
+<label data-pm="paypal"><input type="radio" name="paymethod" value="paypal" data-pm="paypal"><span class="fsm-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#003087" d="M8.3 21.3H4.9c-.3 0-.5-.2-.4-.5L7.2 3.6c0-.3.3-.5.6-.5h6.4c2.9 0 4.8 1.6 4.4 4.3-.5 3.4-2.9 5-6 5h-2c-.3 0-.6.2-.6.5l-.9 7.9c-.1.3-.3.5-.8.5z"/><path fill="#0079C1" d="M19.6 8.3c-.5 3.3-2.8 5.1-6 5.1h-1.3c-.3 0-.6.2-.6.5l-1 6.4c0 .2.1.4.4.4h2.7c.3 0 .5-.2.5-.5l.5-3c0-.3.3-.5.6-.5h.6c2.7 0 4.7-1.3 5.2-4.2.3-1.6 0-3-1.6-4.2z"/></svg></span><span class="fsm-t"><b>PayPal</b><small>Log in to your PayPal account</small></span><span class="fsm-lg"><i class="pp">Pay<span>Pal</span></i></span></label>
 </div></div>
 <button class="btn" id="go" style="width:100%;margin-top:14px"></button><div class="msg" id="mg"></div><div class="cr" id="rcb" style="display:none;justify-content:flex-start"><a class="btn o" href="tel:+15703095776"><span data-i="k1"></span></a></div></div></div>
 <div id="s4" class="pane" hidden>
@@ -975,6 +1015,9 @@ box.innerHTML='<div id="fsp"><div class="amt"><span>Amount to pay now</span><b>'
 '<p class="err" id="ppe" role="alert"></p><p class="note">&#128274; Secure checkout. Your card is processed by PayPal; we never see or store it.</p></div>';
 showPay();
 document.getElementById("fsc-pay").textContent="Pay "+due;
+var want=(document.querySelector("[name=paymethod]:checked")||{}).getAttribute?document.querySelector("[name=paymethod]:checked").getAttribute("data-pm"):"card";
+function pick(m){var o=box.querySelector('#fsp .opt[data-m="'+m+'"]');if(!o||o.hidden)return false;box.querySelectorAll("#fsp .opt").forEach(function(x){x.classList.toggle("on",x===o)});return true}
+window.__fsPick=function(m){if(m===want)pick(m)};pick(want||"card");
 var err=function(x){var e=document.getElementById("ppe");if(e){e.textContent=x;e.style.display=x?"block":"none"}};
 box.querySelectorAll("#fsp .oh").forEach(function(h){h.onclick=function(){box.querySelectorAll("#fsp .opt").forEach(function(o){o.classList.toggle("on",o===h.parentNode)});err("")}});
 async function createOrder(){
@@ -1020,7 +1063,7 @@ if(!window.ApplePaySession||!ApplePaySession.canMakePayments()||!P.Applepay)retu
 if(!window.customElements||!customElements.get("apple-pay-button"))await loadScript("https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js");
 var ap=P.Applepay(),c=await ap.config();if(!c.isEligible)return;
 var host=document.getElementById("fsap");host.innerHTML='<apple-pay-button buttonstyle="white" type="pay" locale="en"></apple-pay-button>';
-box.querySelector('[data-m="apple"]').hidden=false;
+box.querySelector('[data-m="apple"]').hidden=false;window.__fsPick&&__fsPick("apple");
 host.firstChild.addEventListener("click",function(){
 err("");
 var s=new ApplePaySession(4,{countryCode:c.countryCode,merchantCapabilities:c.merchantCapabilities,supportedNetworks:c.supportedNetworks,currencyCode:"USD",requiredBillingContactFields:["postalAddress"],total:{label:"Fortune Studio LLC",type:"final",amount:amount}});
@@ -1037,7 +1080,7 @@ var gp=P.Googlepay(),c=await gp.config();if(!c.isEligible)return;
 var client=new google.payments.api.PaymentsClient({environment:cfg.env==="live"?"PRODUCTION":"TEST",paymentDataCallbacks:{onPaymentAuthorized:async function(pd){try{var id=await createOrder();var res=await gp.confirmOrder({orderId:id,paymentMethodData:pd.paymentMethodData});if(res.status==="PAYER_ACTION_REQUIRED")await gp.initiatePayerAction({orderId:id});var ok=await capture(id);return {transactionState:ok?"SUCCESS":"ERROR",error:ok?undefined:{intent:"PAYMENT_AUTHORIZATION",message:"Payment could not be confirmed",reason:"PAYMENT_DATA_INVALID"}}}catch(e){console.error(e);return {transactionState:"ERROR",error:{intent:"PAYMENT_AUTHORIZATION",message:"Payment failed",reason:"PAYMENT_DATA_INVALID"}}}}}});
 var ready=await client.isReadyToPay({apiVersion:c.apiVersion,apiVersionMinor:c.apiVersionMinor,allowedPaymentMethods:c.allowedPaymentMethods});if(!ready.result)return;
 var btn=client.createButton({buttonColor:"white",buttonType:"pay",buttonRadius:26,buttonSizeMode:"fill",onClick:function(){err("");client.loadPaymentData({apiVersion:c.apiVersion,apiVersionMinor:c.apiVersionMinor,allowedPaymentMethods:c.allowedPaymentMethods,merchantInfo:c.merchantInfo,transactionInfo:{countryCode:c.countryCode||"US",currencyCode:"USD",totalPriceStatus:"FINAL",totalPrice:amount,totalPriceLabel:"Total"},callbackIntents:["PAYMENT_AUTHORIZATION"]}).catch(function(e){if(e&&e.statusCode!=="CANCELED")console.error(e)})}});
-var host=document.getElementById("fsgp");host.style.height="50px";host.appendChild(btn);box.querySelector('[data-m="google"]').hidden=false;
+var host=document.getElementById("fsgp");host.style.height="50px";host.appendChild(btn);box.querySelector('[data-m="google"]').hidden=false;window.__fsPick&&__fsPick("google");
 }catch(e){console.warn("Google Pay unavailable",e)}})();
 };
 window.openPay=async function(j){
@@ -1400,4 +1443,4 @@ html body #cm .ty{min-height:38px;align-items:center}
   [].forEach.call(document.querySelectorAll("img[loading=lazy],video"),function(el){io.observe(el)});
 })();
 </script>
-<script src="/paypal-pause.js"></script><script src="/chat-pause.js"></script><script src="/owner-shortcut.js" defer></script><script src="/xmas.js" defer></script></body></html>
+<script src="/paypal-pause.js"></script><script src="/chat-pause.js"></script><script src="/owner-shortcut.js" defer></script><script src="/xmas.js" defer></script><script>(function(){try{if(window.ApplePaySession&&ApplePaySession.canMakePayments()){var a=document.querySelector(".fsm-apple");if(a)a.hidden=false}}catch(e){}})();</script></body></html>

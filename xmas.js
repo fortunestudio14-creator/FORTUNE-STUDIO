@@ -17,7 +17,7 @@
     "#fsX{position:fixed;inset:0;pointer-events:none;z-index:2147482000;overflow:hidden}" +
     "#fsX .sn{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;will-change:transform;animation:fsFall linear forwards}" +
     "@keyframes fsFall{to{transform:translate3d(var(--dx),110vh,0)}}" +
-    "#fsX .sl{position:absolute;left:0;width:" + (mobile ? 190 : 280) + "px;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:fsFly var(--t) linear forwards}" +
+    "#fsX .sl{position:absolute;left:0;width:" + (mobile ? 220 : 340) + "px;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:fsFly var(--t) linear forwards}" +
     "@keyframes fsFly{0%{transform:translate3d(-320px,var(--y0),0) rotate(-4deg)}50%{transform:translate3d(50vw,var(--y1),0) rotate(2deg)}100%{transform:translate3d(calc(100vw + 40px),var(--y2),0) rotate(-3deg)}}" +
     "#fsX .gf{position:absolute;width:22px;height:22px;will-change:transform,opacity;animation:fsDrop 2.6s cubic-bezier(.45,.05,.8,.6) forwards}" +
     "@keyframes fsDrop{0%{transform:translate3d(0,0,0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate3d(var(--gx),var(--gy),0) rotate(var(--gr));opacity:0}}" +
@@ -74,7 +74,7 @@
     if (!running || document.hidden) return;
     var sl = document.createElement("div");
     sl.className = "sl";
-    var t = mobile ? 9 : 13, y = 70 + Math.random() * (innerHeight * .25);
+    var t = mobile ? 8 : 11, y = 70 + Math.random() * (innerHeight * .25);
     sl.style.cssText = "--t:" + t + "s;--y0:" + y + "px;--y1:" + (y - 30) + "px;--y2:" + (y + 10) + "px";
     sl.innerHTML = sleighSVG;
     root.appendChild(sl);
@@ -108,9 +108,9 @@
     off.onclick = function () { running = false; root.remove(); off.remove(); try { sessionStorage.setItem("fs_xmas_off", "1"); } catch (e) {} };
     document.body.appendChild(off);
     setInterval(flake, mobile ? 1100 : 650);
-    var st = 0; addEventListener("scroll", function () { root.style.visibility = "hidden"; clearTimeout(st); st = setTimeout(function () { root.style.visibility = ""; }, 350); }, { passive: true });
-    setTimeout(fly, 2500);
-    setInterval(fly, mobile ? 30000 : 22000);
+    var st = 0; addEventListener("scroll", function () { root.style.visibility = "hidden"; clearTimeout(st); st = setTimeout(function () { root.style.visibility = ""; }, 180); }, { passive: true });
+    setTimeout(fly, 1200);
+    setInterval(fly, mobile ? 14000 : 12000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
