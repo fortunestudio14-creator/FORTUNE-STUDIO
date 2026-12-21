@@ -41,6 +41,7 @@ module.exports=async(req,res)=>{
   const order=await paypal("/v2/checkout/orders",{method:"POST",body:JSON.stringify({
    intent:"CAPTURE",
    ...(inline?{payer}:{}),
+   ...(inline&&b.src==="card"?{payment_source:{card:{attributes:{verification:{method:"SCA_WHEN_REQUIRED"}}}}}:{}),
    purchase_units:[{description:"Fortune Studio · "+q.label+" · "+label,custom_id:"fortune",amount:{currency_code:"USD",value:booking.amount}}],
    ...(inline?{}:{payment_source:{paypal:{experience_context:{brand_name:"Fortune Studio LLC",user_action:"PAY_NOW",return_url:origin+"/?paypal=success",cancel_url:origin+"/?paypal=cancel"}}}})
   })});

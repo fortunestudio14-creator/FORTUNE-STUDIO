@@ -1,5 +1,5 @@
 const { paypal, getBooking, setBooking } = require("./_paypal");
-const { stripe, limited, badOrigin } = require("./_lib");
+const { stripe, limited, badOrigin, availability } = require("./_lib");
 const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const OWNER=process.env.OWNER_EMAIL||"fortunestudio14@gmail.com";
 async function mail(to,subject,html,replyTo){
@@ -20,6 +20,15 @@ module.exports=async(req,res)=>{
   const m=row.booking||{};
   if(row.status==="paid")return res.status(200).json({ok:true,alreadyCaptured:true});
   let captured=await paypal("/v2/checkout/orders/"+encodeURIComponent(id),{method:"GET"});
+  const pu0=(captured.purchase_units||[])[0]||{};
+  if(pu0.custom_id!=="fortune"||!pu0.amount||pu0.amount.currency_code!=="USD"||Number(pu0.amount.value)!==Number(m.amount))return res.status(400).json({error:"order_mismatch"});
+  // Card payments: refuse if the bank's 3-D Secure check failed or was rejected (protects against stolen cards / chargebacks)
+  const card=(captured.payment_source||{}).card;
+  if(card&&card.authentication_result){const ar=card.authentication_result,tds=ar.three_d_secure||{};
+   if((tds.enrollment_status==="Y"&&["N","R"].includes(tds.authentication_status))||(ar.liability_shift==="NO"&&tds.enrollment_status==="Y"&&tds.authentication_status!=="A"))
+    {console.warn("3DS refused",id,ar.liability_shift,tds.enrollment_status,tds.authentication_status);return res.status(402).json({error:"card_verification_failed"});}}
+  // Last check before taking the money: the date must still be free (two people could pay for the same date at once)
+  if(captured.status!=="COMPLETED"&&m.date){try{const av=await availability();if(av.blocked.includes(m.date)){await setBooking(id,"failed",null);return res.status(409).json({error:"taken"});}}catch(e){console.error("availability check",e.message)}}
   if(captured.status!=="COMPLETED") captured=await paypal("/v2/checkout/orders/"+encodeURIComponent(id)+"/capture",{method:"POST",body:"{}"});
   const pu=(captured.purchase_units||[])[0]||{},cap=((pu.payments||{}).captures||[])[0]||{};
   if(captured.status!=="COMPLETED"||cap.status!=="COMPLETED")return res.status(402).json({error:"payment_not_completed"});
