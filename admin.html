@@ -60,6 +60,24 @@ details>*:not(summary){margin-left:14px;margin-right:14px}details>*:last-child{m
 .modal .card{width:100%;max-width:400px;background:#17191e;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
 .modal h3{margin:0 0 4px;font-size:18px}.modal .row2{display:flex;gap:8px;margin-top:8px}.modal .row2 button{margin:0}
 .meter{height:6px;border-radius:6px;background:#23262d;overflow:hidden;margin:-4px 0 10px}.meter i{display:block;height:100%;width:0;background:var(--danger);transition:width .2s,background .2s}
+</style><style id="simple-layout">
+#top{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:8px 14px}
+#top .grp{display:flex;gap:4px;align-items:center;padding:3px;background:#101216;border:1px solid var(--line);border-radius:12px}
+#top .grp button{background:transparent;border:0;box-shadow:none;color:var(--text);padding:7px 11px;font-weight:500}
+#top .grp button:hover{background:#1f232a}
+#top .spacer{flex:1}
+#top .status{flex:0 1 320px;min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acct{position:relative}#acctMenu{display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:250px;background:#17191e;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 20px 50px -15px rgba(0,0,0,.8);z-index:50}
+#acct.open #acctMenu{display:block}
+#acctMenu button{display:block;width:100%;text-align:left;margin:0;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--text)!important;padding:10px 12px;font-weight:500;border-radius:9px}
+#acctMenu button:hover{background:#22262d!important}#acctMenu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+#acctMenu .who{padding:8px 12px 10px;font-size:12px;color:var(--muted)}
+#top #save{padding:9px 16px;font-weight:700}
+#side .gh{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7d818b;margin:18px 4px 8px}
+#side .gh:first-child{margin-top:2px}
+#side>a{display:none!important}
+#side>p.hint{font-size:12px;margin:14px 4px 0}
+@media(max-width:1000px){#top .grp button span{display:none}#top .status{display:none}}
 </style></head><body>
 <section id="login"><div class="brand"><div class="logo">FS</div><div><b>Fortune Studio</b><span>Admin dashboard</span></div></div><h2>Welcome back</h2><p class="sub">Sign in to manage your website, bookings and payments.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><div style="position:relative"><input id="password" type="password" autocomplete="current-password" style="padding-right:54px"><button id="pwEye" type="button" aria-label="Show password" title="Show password" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:auto;margin:0;padding:6px 10px;background:#2a2e36;color:#fff;border:1px solid #454a55">👁</button></div><label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="remember" type="checkbox" checked style="width:auto;margin:0"> Keep me signed in on this device (next time Face ID, fingerprint or your laptop password opens it)</label><button id="signIn">Sign in</button><div id="mfaBox" style="display:none"><h3 id="mfaTitle" style="margin:14px 0 6px">Verify it is you</h3><div id="mfaEnroll" class="hint" style="display:none"><p>First time on this account: open an authenticator app (Google Authenticator, Microsoft Authenticator, Authy), scan this QR code or type the key, then enter the Backup code.</p><img id="mfaQr" alt="QR code" style="width:180px;height:180px;background:#fff;padding:6px;border-radius:8px"><p>Key: <code id="mfaKey" style="user-select:all"></code></p></div><button id="mfaPk" type="button" style="display:none">🔐 Open with Face ID / fingerprint / laptop password</button><button id="mfaMore" class="s" type="button" style="display:none">Face ID not working? Use the Backup code</button><div id="mfaBack"><label id="mfaLbl">Backup code</label><input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><button id="mfaGo">Verify</button><button id="mfaOut" class="s" type="button">Use another account</button></div></div><div class="status" id="loginStatus">Loading...</div><div class="foot">🔒 Private area · Fortune Studio LLC</div></section>
 <div id="app">
@@ -525,4 +543,28 @@ go.onclick=async function(){var v=a.value;if(v.length<10)return msg("The passwor
  if(typeof sb==="undefined"||!sb)return msg("Please sign in again first.");go.disabled=true;go.textContent="Saving...";
  try{var r=await sb.auth.updateUser({password:v});if(r.error)throw r.error;msg("✔ Password changed. Use the new password next time you sign in.",true);a.value=b.value="";setTimeout(close,1800)}
  catch(e){var t=(e&&e.message)||String(e);if(/aal2|mfa|assurance/i.test(t))t="For safety, sign out and sign in again with your code, then try again.";else if(/same|different from the old/i.test(t))t="The new password must be different from the old one.";else if(/weak|short|pwned|leaked/i.test(t))t="This password is too weak or was found in a data leak. Choose another one.";msg(t)}
- finally{go.disabled=false;go.textContent="Save new password"}}})();</script></body></html>
+ finally{go.disabled=false;go.textContent="Save new password"}}})();</script><script>(function(){var top=document.getElementById("top");if(!top)return;
+function L(b,ic,tx){if(!b)return;b.innerHTML=ic+' <span>'+tx+'</span>'}
+var save=document.getElementById("save"),exit=document.getElementById("exitEd"),st=top.querySelector(".status");
+var tools=Array.from(top.querySelectorAll("button")).filter(function(b){var t=b.textContent;return /Visitors|Payments|Inbox|Tests/.test(t)});
+var g=document.createElement("div");g.className="grp";tools.forEach(function(b){g.appendChild(b)});
+tools.forEach(function(b){var t=b.textContent;if(/Visitors/.test(t))L(b,"📊","Visitors");else if(/Payments/.test(t))L(b,"💵","Payments");else if(/Inbox/.test(t))L(b,"💬","Inbox");else if(/Tests/.test(t))L(b,"🧪","Tests")});
+var acct=document.createElement("div");acct.id="acct";var ab=document.createElement("button");ab.className="s";ab.type="button";ab.textContent="👤 Account ▾";var menu=document.createElement("div");menu.id="acctMenu";
+var who=document.createElement("div");who.className="who";who.textContent="Signed in as admin";menu.appendChild(who);
+["cpwBtn","pkBtn","ncBtn"].forEach(function(id){var b=document.getElementById(id);if(b)menu.appendChild(b)});
+var hr=document.createElement("hr");menu.appendChild(hr);var lo=document.getElementById("logout");if(lo){lo.textContent="↪ Sign out";menu.appendChild(lo)}
+acct.appendChild(ab);acct.appendChild(menu);ab.onclick=function(e){e.stopPropagation();acct.classList.toggle("open")};document.addEventListener("click",function(e){if(!acct.contains(e.target))acct.classList.remove("open")});
+menu.addEventListener("click",function(e){if(e.target.tagName==="BUTTON")setTimeout(function(){acct.classList.remove("open")},50)});
+var sp=document.createElement("div");sp.className="spacer";
+var brand=top.querySelector(".tb-brand");top.innerHTML="";[brand,g,st,sp,exit,acct,save].forEach(function(x){if(x)top.appendChild(x)});
+if(exit)exit.textContent="↗ View site";if(save)save.textContent="✔ Save and publish";
+try{setTimeout(function(){sb&&sb.auth.getUser().then(function(r){if(r&&r.data&&r.data.user)who.textContent="Signed in as "+r.data.user.email})},1500)}catch(e){}
+var side=document.getElementById("side");if(!side)return;var ds=Array.from(side.querySelectorAll(":scope>details"));
+function find(re){return ds.find(function(d){var s=d.querySelector("summary");return s&&re.test(s.textContent)})}
+function head(tx,before){if(!before)return;var h=document.createElement("div");h.className="gh";h.textContent=tx;side.insertBefore(h,before)}
+var order=[["Edit",[/^Selected item/,/All texts/,/Photos, logo/,/Add photo to gallery/,/Add new item/]],["Look",[/^Colors/,/Background and effects/,/Show or hide/]],["Business",[/prices and stock/,/title, text and button/,/Available dates/,/Coupon codes/,/Black Friday/,/Keep visitors/]],["History",[/My edits/,/Saved versions/]]];
+var hint=side.querySelector(":scope>p.hint");
+order.forEach(function(o){var first=null;o[1].forEach(function(re){var d=find(re);if(!d)return;side.insertBefore(d,hint||null);if(!first)first=d});head(o[0],first)});
+ds.forEach(function(d){if(!d.previousElementSibling&&false){}});
+var t=find(/All texts/);if(t){var sm=t.querySelector("summary");sm.textContent="Texts (search and edit)"}
+})();</script></body></html>
