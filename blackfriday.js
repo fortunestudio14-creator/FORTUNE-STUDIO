@@ -33,7 +33,21 @@
     es: { before: 'Empieza en', live: 'La oferta termina en', badge: 'EN VIVO', soon: 'PRÓXIMAMENTE', eyebrow: 'Black Friday', title: 'Black Friday', subB: 'Todo el sitio con {p}% de descuento. Se aplica automáticamente, sin código.', subL: '{p}% de descuento en todos los precios, aplicado automáticamente al pagar.', cta: 'Reserva ahora y ahorra {p}%', d: 'Días', h: 'Horas', m: 'Min', s: 'Seg', note: 'Black Friday: {p}% de descuento aplicado a todos los precios', prog: 'Progreso de la oferta', tb: 'Mesas', ch: 'Sillas', p1: 'Paquete fiesta', p2: 'Paquete celebración', save: 'Ahorras {a}', t1: 'Descuento automático, sin código', t2: 'Tarjeta, Apple Pay, Google Pay', t3: 'Entrega disponible en Scranton', pill: 'Black Friday −{p}%', pillB: 'Black Friday en' },
     fr: { before: 'Commence dans', live: 'L’offre se termine dans', badge: 'EN COURS', soon: 'BIENTÔT', eyebrow: 'Black Friday', title: 'Black Friday', subB: 'Tout le site à -{p} %. Appliqué automatiquement, sans code.', subL: '-{p} % sur tous les prix du site, appliqué automatiquement au paiement.', cta: 'Réservez et économisez {p} %', d: 'Jours', h: 'Heures', m: 'Min', s: 'Sec', note: 'Black Friday : -{p} % appliqué à tous les prix', prog: 'Progression de l’offre', tb: 'Tables', ch: 'Chaises', p1: 'Forfait fête', p2: 'Forfait célébration', save: 'Vous économisez {a}', t1: 'Remise automatique, sans code', t2: 'Carte, Apple Pay, Google Pay', t3: 'Livraison à Scranton', pill: 'Black Friday −{p} %', pillB: 'Black Friday dans' }
   };
-  function lg() { var l; try { l = typeof L !== 'undefined' ? L : 'en'; } catch (e) { l = 'en'; } return LNG[l] || LNG.en; }
+  // Christmas sale: when the sale starts in December, the same system shows Christmas wording and colors.
+  var XM = {
+    en: { eyebrow: 'Christmas sale', title: 'Merry Christmas', note: 'Christmas sale: {p}% off applied to all prices', pill: 'Christmas −{p}%', pillB: 'Christmas sale in', soon2: '' },
+    es: { eyebrow: 'Oferta de Navidad', title: 'Feliz Navidad', note: 'Oferta de Navidad: {p}% de descuento en todos los precios', pill: 'Navidad −{p}%', pillB: 'Navidad en', soon2: '' },
+    fr: { eyebrow: 'Soldes de Noël', title: 'Joyeux Noël', note: 'Soldes de Noël : -{p} % sur tous les prix', pill: 'Noël −{p} %', pillB: 'Noël dans', soon2: '' }
+  };
+  function xmas() { var c = cfg(); return /^\d{4}-12-/.test(c.start); }
+  F.xmas = xmas;
+  function lg() {
+    var l; try { l = typeof L !== 'undefined' ? L : 'en'; } catch (e) { l = 'en'; }
+    var T = LNG[l] || LNG.en, x = xmas();
+    try { document.documentElement.classList.toggle('bf-xmas', x); } catch (e) {}
+    if (!x) return T;
+    var o = {}, k, X = XM[l] || XM.en; for (k in T) o[k] = T[k]; for (k in X) o[k] = X[k]; return o;
+  }
   function lcode() { try { return typeof L !== 'undefined' && LNG[L] ? L : 'en'; } catch (e) { return 'en'; } }
   function dr(i) { // "Nov 27 - 29" in Scranton time
     var loc = { en: 'en-US', es: 'es-US', fr: 'fr-FR' }[lcode()], o = { month: 'short', day: 'numeric', timeZone: TZ };
@@ -53,6 +67,13 @@
     '.bfa-cd{display:inline-flex;flex-direction:column;gap:4px;margin:0 0 18px;padding:10px 22px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}.bfa-cd span{font:500 .68rem Outfit,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}.bfa-cd b{font:600 1.8rem/1.1 Outfit,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx)}' +
     '.bfa-cta{display:flex;justify-content:center;background:var(--ac);color:#17110d!important;font-weight:600}.bfa-fine{display:block;margin-top:12px;color:var(--mu);font:400 .78rem Outfit,system-ui,sans-serif}' +
     '#bfpill{opacity:.26;padding:6px 11px 6px 9px;font-size:.7rem;gap:7px;background:rgba(18,14,11,.7);cursor:pointer;transition:opacity .25s ease;-webkit-appearance:none;appearance:none}#bfpill:hover,#bfpill:focus-visible,#bfpill:active{opacity:1}#bfpill i{width:7px;height:7px}' +
+'.bf-xmas .bfa-card,.bf-xmas .bf-card{border-color:rgba(255,92,92,.45);background:radial-gradient(110% 90% at 0% 0%,rgba(214,40,40,.28),transparent 58%),radial-gradient(90% 90% at 100% 100%,rgba(30,140,80,.26),transparent 60%),linear-gradient(150deg,#1a0f0f,#0b0f0c 70%)}' +
+    '.bf-xmas .bfa-t b,.bf-xmas .bf-pct{background:conic-gradient(from 210deg,#ff6b6b,#d62828,#9b1c1c,#ff6b6b);color:#fff}' +
+    '.bf-xmas .bfa-t span,.bf-xmas .bf-t h2{background:linear-gradient(180deg,#fff,#ffe3a3 65%,#e0b25a);-webkit-background-clip:text;background-clip:text;color:transparent}' +
+    '.bf-xmas .bfa-eye,.bf-xmas .bf-eye{color:#ffd166}.bf-xmas .bf-dot{background:#2ee59d;box-shadow:0 0 0 0 rgba(46,229,157,.6)}' +
+    '.bf-xmas .bfa-cta,.bf-xmas .bf-cta{background:linear-gradient(180deg,#e63946,#b81d2a)!important;color:#fff!important;box-shadow:0 10px 28px rgba(214,40,40,.35)}' +
+    '.bf-xmas #bfpill i{background:#2ee59d}.bf-xmas .bf-note{color:#ffd166;border-color:rgba(255,209,102,.35);background:rgba(255,209,102,.08)}' +
+    '.bf-xmas .bf-ribbon{display:none}' +
     '@media(max-width:480px){.bfa-card{padding:30px 18px 22px}#bfa{place-items:end center;padding:12px}}@media(prefers-reduced-motion:reduce){#bfa,.bfa-card,#bfpill{transition:none}}';
   var CSS = '#bf{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,34px) 20px 0}' +
     '#bf[hidden]{display:none}' +
