@@ -34,7 +34,8 @@ function bfConfig(c) {
 function saleState(cfg, now = Date.now()) {
   const s = etMidnight(cfg.start), e = etMidnight(cfg.end);
   const state = !cfg.on || e <= s ? "off" : now < s ? "before" : now < e ? "live" : "ended";
-  return { state, pct: cfg.pct, factor: state === "live" ? 1 - cfg.pct / 100 : 1, start: s, end: e, now };
+  const name = /^\d{4}-12-/.test(cfg.start) ? "Christmas sale" : "Black Friday";
+  return { state, pct: cfg.pct, factor: state === "live" ? 1 - cfg.pct / 100 : 1, start: s, end: e, now, name };
 }
 const rd = (v) => Math.round(v * 100) / 100;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, Math.round(+v || 0)));
@@ -90,7 +91,7 @@ async function priced() {
 // Prices are computed here so nobody can change the amount in the browser.
 async function quote(b, coupon) {
   const { P, sale } = await priced(), TAX = P.tax / 100, DEPS = P.dep / 100, EXTRA = P.xh / 100;
-  const off = sale.state === "live" ? " · Black Friday " + sale.pct + "% off" : "";
+  const off = sale.state === "live" ? " · " + sale.name + " " + sale.pct + "% off" : "";
   const pk = String(b.pk), wd = pk === "w", sp = pk === "s", h = clamp(b.hr, sp ? 1 : 4, 12);
   if (wd) return { label: "Wedding or event coverage", subtotal: 0, tax: 0, total: P.wd, due: P.wd, balance: 0, dep: true, wd: true, taxPct: P.tax }; // flat deposit, final price is quoted
   let s, label;
@@ -121,7 +122,7 @@ async function quote(b, coupon) {
   const tax = Math.round(s * TAX * 100) / 100, total = rd(s + tax);
   const dep = b.pp === "dep";
   const due = dep ? Math.round(total * DEPS * 100) / 100 : total;
-  return { label: label + off + cl, disc, subtotal: s, tax, total, due, balance: Math.round((total - due) * 100) / 100, dep, taxPct: P.tax, sale: sale.state === "live" ? "Black Friday " + sale.pct + "% off" : "" };
+  return { label: label + off + cl, disc, subtotal: s, tax, total, due, balance: Math.round((total - due) * 100) / 100, dep, taxPct: P.tax, sale: sale.state === "live" ? sale.name + " " + sale.pct + "% off" : "" };
 }
 
 // Booked dates = paid Checkout sessions. Stripe is the source of truth, no database needed.
